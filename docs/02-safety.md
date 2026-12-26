@@ -1,0 +1,174 @@
+# Safety concept
+
+Safety has the highest priority in this design. This page gives each hazard, the measure against it, and the evidence. A tag such as [S-DOE] points to a quote in [sources.md](sources.md).
+
+**This page is a design document. It is not an approval.** Before the first operation, the persons in section 7 must examine the machine.
+
+## 1. The concept in six rules
+
+The measures have this order: first remove the hazard by design, then add a guard, then add a rule for the operator.
+
+1. **The high-voltage supply cannot give a dangerous current.** Its largest current is 30 mA or less, and its stored energy is less than 0.25 J. This is true if all other measures fail.
+2. **No high-voltage part can be touched.** The high voltage is only in the supply, in a coaxial cable with an earthed screen, in an earthed metal cover and in the earthed metal chamber.
+3. **The high voltage is possible only in a vacuum.** A vacuum switch opens the enable circuit of the supply when the chamber contains air. The atmosphere holds the lid with 960 N during a run, so no person can open the chamber while the high voltage is on.
+4. **The chamber cannot have a pressure above the atmosphere.** The lid has no clamps. It lifts at 0.5 kPa above the atmosphere.
+5. **There is no large glass part.** The chamber is steel. The only glass is a rated window of 40 mm behind a polycarbonate disc.
+6. **All mains-voltage equipment is bought and certified.** The custom parts have no mains wiring.
+
+## 2. Hazards and measures
+
+| # | Hazard | What can happen | Measure in the design | Guard or interlock | Rule for the operator |
+|---|---|---|---|---|---|
+| 1 | High voltage, up to 1 kV DC | Electric shock | Supply limit 30 mA, energy below 0.25 J (section 3) | Earthed chamber, cover and cable screen; vacuum switch; key switch; emergency stop | No work on the cathode before the SHV cable is removed from the supply |
+| 2 | Mains voltage | Electric shock, fire | Only certified equipment with its own cord; no custom mains wiring | Earthed socket with a ground-fault breaker | Examine the cords before each session |
+| 3 | Vacuum | A glass part breaks and its pieces fly | Steel chamber; window of 40 mm only | Polycarbonate disc in front of the window | Do not use a window with a scratch |
+| 4 | Gas pressure | A window or a lid flies off | Lid without clamps lifts at 0.5 kPa; regulator set to 0.3 bar; fixed orifice | — | Close the cylinder valve after each session |
+| 5 | Argon in the room | Not enough oxygen | Small cylinder; fixed orifice in the gas line | — | Room with ventilation; pump exhaust to the outside or to a fume hood |
+| 6 | Gas cylinder at high pressure | The cylinder falls, its valve breaks | — | Cylinder strap or stand [S-ARGON] | Cap on the valve during transport |
+| 7 | Pump | Oil mist in the air; hot surface; the pump starts again by itself; mass of 27 to 44 kg | Pump on the floor, not on the bench | Mist filter or hose on the exhaust | Do not touch the pump body; disconnect the mains plug before work on the pump; two persons lift the pump |
+| 8 | Magnets | Fingers between two magnets; effect on a heart implant | Small magnets (6 to 10 mm) in a closed carrier | — | A person with a heart implant must ask a doctor before work near the open cathode |
+| 9 | Heat | Burn on the cathode | 16 W into 3.6 kg of aluminium: 6 K rise in a 20 minute run | — | — |
+| 10 | Light from the plasma | Eye strain; ultraviolet light | Small window | Window glass and polycarbonate disc | Do not remove the disc |
+| 11 | X-rays | — | Not applicable below 5 kV (section 6) | — | Do not connect a supply above 1.25 kV |
+| 12 | Metal film and flakes | Dust in the lungs or eyes | Shields that come out for cleaning | — | Gloves, safety glasses and a dust mask for cleaning; wet wipe, no compressed air |
+| 13 | Target material | Poison | — | — | Aluminium, copper, titanium, chromium, gold and silver only. No lead, cadmium, beryllium, arsenic or nickel without a new risk assessment |
+| 14 | Arc in the chamber | Damage to the target and the chip | Current limit of the supply; no added capacitor on the output | — | Stop if the arcs do not go away after some minutes |
+
+## 3. High voltage in detail
+
+### 3.1 The limit values and their evidence
+
+| Value | Limit used | Evidence |
+|---|---|---|
+| Direct current | 40 mA; the design uses 30 mA or less | The United States Department of Energy puts DC equipment above 100 V in the lowest class when it cannot give more than 40 mA. That class needs no work control and no protective equipment [S-DOE]. SLAC uses the same threshold: "DC: >= 100 volts and >= 40 milliamperes" [S-SLAC]. |
+| Stored energy above 400 V | 0.25 J | Same handbook: capacitors above 400 V are a hazard above 0.25 J [S-DOE]. "Exposure to current pulses as small as 0.25 joule may result in a hazardous startle reaction" [S-SLAC]. |
+| Voltage | 1.25 kV | Below the level where X-rays start to matter (section 6). |
+
+How far is 30 mA from a dangerous value? A medical review gives 150 mA as the threshold for heart fibrillation with direct current for more than 2 seconds, and says that below 300 mA a hand does not clamp on a DC conductor [S-FISH]. So the margin is a factor of 5. A shock of 30 mA is still painful and can cause a fall or a sudden movement. Thus the design does not rely on the limit alone: rule 2 and rule 3 stay necessary.
+
+A commercial desktop coater uses the same principle: "5 - 45 mA, constant current control, safety interlocked", and its supply "cannot be energized until the vacuum is better than 0.4mb" [S-COATER].
+
+### 3.2 Requirements for the supply
+
+The supply is a bought, certified instrument. It must have:
+
+1. Negative output, 0 to 1 kV (1.25 kV at most).
+2. A current limit of 30 mA or less that the user cannot increase above 40 mA. The limit must hold in a short circuit and in an arc.
+3. Output capacitance below 0.5 µF (0.25 J at 1 kV), with the cable included. The maker must give this number.
+4. An output connector with a screen: SHV. "SHV" means safe high voltage: the centre contact is deep in the connector.
+5. An interlock input that switches the output off when its two pins are **open**. A broken wire then gives a safe state.
+6. A certification mark that Ontario accepts (section 7).
+7. An output that has its negative pole on the centre contact and its return on earth.
+
+The candidates are in [05-parts.md](05-parts.md).
+
+### 3.3 The path of the high voltage
+
+```mermaid
+flowchart LR
+    S["HV supply<br/>0 to -1 kV, 30 mA max<br/>certified, earthed case"] -- "SHV coaxial cable<br/>screen = earth" --> J["SHV jack in the<br/>earthed cover"]
+    J -- "spring contact in a<br/>PTFE shroud" --> B["Cathode body<br/>and target"]
+    B -- "plasma" --> C["Chamber, shield,<br/>chip holder = earth"]
+    C -- "earth wire, 2.5 mm²" --> S
+```
+
+- The cathode body is the only custom part at high voltage. A PEEK insulator of 12 mm and a silicone pad of 2 mm are between it and the earthed parts. Both have a breakdown voltage above 10 kV at this thickness [S-PEEK] [S-PAD].
+- The smallest distance along a surface in air between a high-voltage part and an earthed part is 7 mm. A printed-circuit standard asks for 5 mm at 1000 V [S-IPC]. This comparison is weak: the certifier must check the distances against the standard that applies.
+- The earthed cover closes the air side fully. It has no openings.
+- The spring contact that feeds the cathode is in the cover. When the cover comes off, the cathode has no connection. The contact itself is 3 mm inside a PTFE tube with a bore of 8.5 mm, so a finger cannot touch it.
+- The cover needs a tool to remove.
+
+### 3.4 Earth
+
+- One M6 earth stud on the base plate. A green-yellow wire of 2.5 mm² goes from the stud to the earth terminal of the supply.
+- The cross and the shield touch the base plate through metal joints. The centering rings are metal, and the clamps are metal.
+- The lid lies loose on its seal. Thus it has its own flexible earth wire to the base plate. The chip holder hangs on the lid by metal rods.
+- The cable screen gives a second earth path.
+- Test before the first use and after each change: less than 0.1 Ω from each touchable metal part to the earth pin of the mains plug of the supply.
+
+### 3.5 The enable circuit
+
+The interlock input of the supply is one loop. Four contacts are in series in this loop. All four must be closed for the output to switch on.
+
+```mermaid
+flowchart LR
+    A["Supply interlock pin 1"] --> E["Emergency stop<br/>opens when pushed"]
+    E --> K["Key switch<br/>key comes out only in OFF"]
+    K --> V["Vacuum switch<br/>closed only below its set point"]
+    V --> G["Gauge relay<br/>closed only below 0.3 Torr"]
+    G --> Z["Supply interlock pin 2"]
+```
+
+- The loop has no power source of its own and no electronics. It uses the low voltage of the interlock input of the supply.
+- The vacuum switch is mechanical. It does not need the gauge or any software.
+- The gauge relay gives the lower threshold. It prevents a plasma at a pressure where a discharge can burn at unwanted places.
+- Each function has one contact. If a contact fails closed, that function is lost and the other three stay. The current limit of rule 1 does not depend on this circuit.
+- The contacts must be made for small signals (gold contacts). A contact for 120 V loads can fail to conduct at 5 V.
+
+### 3.6 States
+
+| State | Chamber | Key | HV possible | Safe to touch |
+|---|---|---|---|---|
+| Open for loading | Air, lid off | Out, with the operator | No: vacuum switch open, key out | Lid, chip holder, target (after 5 minutes of cooling) |
+| Pump-down | Below the set point of the switch, above 0.3 Torr | In | No: gauge relay open | All outer surfaces |
+| Run | 5 to 30 mTorr of argon | In, ON | Yes | All outer surfaces. The lid cannot move: 960 N |
+| Service of the cathode | Air | Out | No | Cover and cathode, after the SHV cable is removed from the supply |
+
+## 4. Vacuum and gas in detail
+
+- **Steel, not glass.** A vendor of glass bell jars writes: "a bell jar guard must be purchased and used with all Pyrex bell jars" [S-JAR]. Design A has no bell jar. Design B has one, with a guard, and is not the recommended design ([04-design-b.md](04-design-b.md)).
+- **Window.** The KF40 window has a view diameter below 41 mm. The force on it is 134 N. The maker gives these rules: a scratched window can implode; no pressure above the atmosphere in a chamber with a window; cover the window with a thick polycarbonate disc [S-WINDOW].
+- **No pressure above the atmosphere.** Vacuum flanges of the KF and ISO types are made for pressures below the atmosphere [S-KF]. A vendor of vacuum parts writes: "The only safe answer is the internal absolute pressure cannot exceed the external absolute pressure" [S-PRESSURE]. Three things keep the pressure down:
+  1. The lid lies on its seal by its weight only (0.45 kg). It lifts at 0.46 kPa above the atmosphere. This is the relief.
+  2. The regulator on the cylinder is set to 0.3 bar or less.
+  3. A fixed orifice in the gas line lets through about 1 litre per minute at most. This is much less than the pump removes.
+- **Argon.** Argon is not poisonous, but it replaces the air: "MAY DISPLACE OXYGEN AND CAUSE RAPID SUFFOCATION" [S-ARGON]. The usual lower limit for oxygen is 19.5 %. A full small cylinder (2.3 m³ of gas) that empties into a closed room of 30 m³ gives 19.4 %; in a room of 60 m³ it gives 20.1 %. A large cylinder (8.5 m³) gives 16.3 % in 30 m³. Thus: use a small cylinder, and a room with ventilation. The orifice limits a leak after the regulator to about 1 litre per minute; a small cylinder then needs more than 30 hours to become empty. The flow in normal operation is some cm³ per minute.
+- **Pump exhaust.** The exhaust of an oil rotary pump contains oil mist. The maker asks for a mist filter or an exhaust line, and the exhaust must never be blocked [S-RV8].
+- **Pump restart.** The motor of the Edwards RV pump has a thermal protector that resets by itself: "the pump will restart" [S-RV8]. Disconnect the mains plug before any work on the pump.
+- **Oil in the chamber.** Oil vapour can go from the pump back to the chamber when the pressure is low and no gas flows. The maker recommends a foreline trap [S-RV8]. A valve between the pump and the chamber stays closed when the pump is off.
+
+## 5. Rules for operation
+
+1. Two persons are in the room during a run.
+2. The operator has had the vacuum, gas-cylinder and electrical training that the institution asks for.
+3. The key of the key switch stays with the operator when the chamber is open.
+4. Before each session: examine the window, the cords, the earth wire and the cylinder strap.
+5. No change to the enable circuit. A bridge across a contact is not permitted, also not for a test.
+6. No supply other than the one in the parts list without a new risk assessment.
+7. Before work on the cathode: key out, supply off, SHV cable removed from the supply, mains plug of the supply out.
+8. Stop and ask if something is not as this document says.
+
+## 6. X-rays
+
+Electrons that hit metal with an energy of some kilovolts make X-rays. The electrons in this machine have at most the supply voltage: 1 kV. X-rays of 1 keV do not go through the steel wall or the window.
+
+- University of Toronto: X-rays are a secondary effect in instruments "that use high voltages (on the order of tens of kV)" [S-XRAY-UOFT].
+- United Kingdom regulations start at "a potential difference of more than 5kV" [S-XRAY-UK].
+
+The Canadian regulation text could not be read during this work ([sources.md](sources.md)). The institution's radiation safety officer can confirm that 1 kV is below the limit.
+
+## 7. Approvals before the first operation
+
+| Who | What | Why |
+|---|---|---|
+| The institution's safety office (at the University of Toronto: EHS) | Review of this document and of the machine; rules for gas cylinders and for the room | The institution is responsible for the laboratory |
+| An electrical inspection body | A field evaluation, if a part of the machine is not a certified product | Ontario: "Before an electrical product or piece of electrical equipment is used, sold, displayed or advertised for sale in Ontario, it must be approved by an accredited certification or evaluation agency" [S-ESA] |
+| The laboratory owner | Space, ventilation, exhaust, cylinder position | — |
+
+The design keeps the custom electrical part as small as possible: the supply, the gauge and the pump are bought products with their own marks, and the enable circuit has only contacts in the interlock loop of the supply. It is not certain that this needs no field evaluation. The inspection body decides.
+
+## 8. Tests before the first run
+
+1. Earth: less than 0.1 Ω from each touchable metal part to the earth pin (section 3.4).
+2. Insulation: 1 kV DC insulation tester between the cathode body and the base plate, in air, with the supply disconnected. More than 100 MΩ.
+3. Enable circuit, with the SHV cable **not** connected: for each of the four contacts in turn, show that the supply output stays off when only that contact is open.
+4. Vacuum: the chamber gets to the base pressure of the pump, and the pressure rise with the pump valve closed is slow (leak test).
+5. Lid relief: with the chamber at atmospheric pressure, a small argon flow lifts the lid.
+6. First plasma: low current (5 mA), copper target, two persons, 10 minutes. Then examine the cathode cover temperature by hand: it must be near room temperature.
+
+## 9. What stays as a risk
+
+- A shock of 30 mA is possible if a person removes the cover with a tool, leaves the cable connected, defeats the shroud, and the chamber is in vacuum. It is painful and not expected to be dangerous for a healthy person [S-FISH] [S-DOE]. No source gives a guarantee for persons with a heart condition or an implant.
+- The values for the supply (output capacitance, behaviour in an arc) are from datasheets. They are not measured.
+- The distances in air are from the CAD model. No high-voltage test of the real parts is done yet.
+- The estimate for argon in the room assumes full mixing. Argon is heavier than air and can collect near the floor.
