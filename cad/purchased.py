@@ -29,7 +29,7 @@ def cross():
 
 def centering_ring():
     """Centering ring with its O-ring, as one body. z = 0 is the middle of the ring."""
-    lip = tube("z", P.RING_LIP_OD, P.RING_LIP_ID, -P.RING_T / 2 - 1.9, P.RING_T / 2 + 1.9)
+    lip = tube("z", P.RING_LIP_OD, P.RING_LIP_ID, -P.RING_T / 2 - P.RING_LIP, P.RING_T / 2 + P.RING_LIP)
     return lip + tube("z", 118.0, P.RING_LIP_OD, -P.RING_T / 2, P.RING_T / 2)
 
 
@@ -95,7 +95,10 @@ def claw():
     return box(-7.3, 10, -10, 10, 0, 16) + cyl("z", 13, 16, 24)
 
 
-def bell_jar(od=260.0, height=305.0, wall=6.0):
+JAR_OD = 260.0              # [V] bell jar, 10.25 inch
+
+
+def bell_jar(od=JAR_OD, height=305.0, wall=6.0):
     """Glass bell jar, 10.25 x 12 inch [V]. z = 0 is the rim. Design B only."""
     part = cyl("z", od, 0, height - od / 4) + cyl("z", od * 0.8, height - od / 4, height)
     return part - cyl("z", od - 2 * wall, 0, height - od / 4 - wall)

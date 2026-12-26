@@ -41,7 +41,7 @@ def cathode_parts():
         ("magnet rod", HV, C.rod()),
         ("insulator", PEEK, C.insulator()),
         ("thermal pad", PADC, C.pad()),
-        ("cover spacers", STEEL, C.spacers()),
+        ("earth screws", STEEL, C.earth_screws()),
         ("cathode cover", EARTH, C.cover()),
         ("contact shroud", PEEK, C.shroud()),
         ("SHV jack", STEEL, C.jack()),
@@ -108,7 +108,7 @@ def gaps():
     hv = C.body() + C.clamp_ring() + C.rod()
     rows = []
     for name, solid in (("ground shield", C.ground_shield()), ("base plate", base.base_plate()),
-                        ("cathode cover", C.cover()), ("cover spacers", C.spacers())):
+                        ("cathode cover", C.cover()), ("earth screws", C.earth_screws())):
         rows.append((name, hv.distance_to(solid)))
     return rows
 

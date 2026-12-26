@@ -36,7 +36,7 @@ Then:
 
 | # | Item | Notes |
 |---|---|---|
-| 1 | Shutter in front of the chip | Without it, the first metal of each run goes on the chip. A simple version: a steel flag on one of the holder rods, moved by a magnet from the outside of the steel wall. It needs no feedthrough |
+| 1 | Shutter in front of the chip | Without it, the first metal of each run goes on the chip. A simple version: a steel flag on one of the holder rods, moved by a magnet from the outside. It needs no feedthrough. In design A the magnet acts through the steel wall of the cross (about 2 mm). In design C the wall is 35 mm thick, so the magnet must act through the lid (10 mm of aluminium). No design has a shutter now, and no version is designed or tested |
 | 2 | Turbo pump | Necessary for clean aluminium. Port and reducer are known; valve sequence, throttle and interlock are not designed |
 | 3 | Thickness measurement | Version 1 uses time only. Measure the first films with a profilometer or by sheet resistance and make a table of rate against current |
 | 4 | Small box for the emergency stop and the key switch | Two holes of 22 mm in a plastic box |
@@ -50,7 +50,7 @@ Then:
 | 2 | Real deposition rate | Half of the upper limit: 6 nm/min for aluminium at 30 mA and 60 mm |
 | 3 | Real field of the magnets | 480 to 555 G in the model. Measure with a gaussmeter before the first run |
 | 4 | Pressure for a stable plasma | 5 to 30 mTorr. A weak magnetron can need more |
-| 5 | Temperature of the cathode and of the chip | Cathode: 14 K rise in continuous operation. Chip: not calculated |
+| 5 | Temperature of the cathode and of the chip | Cathode cover: 15 K rise in continuous operation (design A), 13 K (design C); magnets at about 55 °C. The thermal resistance of the contact between the cover and the plate is not in these numbers. Chip: not calculated |
 | 6 | Quality of aluminium films with a rotary pump only | Expected to be bad ([01-physics.md](01-physics.md), section 8) |
 
 ## 5. Design C
@@ -63,36 +63,35 @@ Before any order:
 |---|---|---|
 | 1 | Send the question to the window maker ([08-requests.md](08-requests.md)) | The maker forbids all pressure above the atmosphere behind the window [S-HALO]. The lid lifts at 0.46 kPa |
 | 2 | Send the quote request for the body ([08-requests.md](08-requests.md)) | The price and the time decide between design A and design C |
-| 3 | Read the row for a cross-section of 0.139 inch in the face-seal chart of the O-ring handbook [S-ORING] | The groove of the lid seal (4.10 mm wide, 2.65 mm deep) is from memory of that chart, not from a new reading |
-| 4 | Find a vendor for the glass disc of 100 × 2 mm | No vendor page was read |
+| 3 | Find a vendor for the glass disc of 100 × 2 mm | No vendor page was read |
 
 Buy the window, the centering ring, one claw clamp and the bulkhead clamp first, and measure them before the body is ordered:
 
 | # | Measure on the bought part | Value in the model | What depends on it |
 |---|---|---|---|
-| 5 | Centering ring ISO100: outside and inside diameter of its lip, and how far the lip stands out | 102.0 mm, 98.8 mm [V], 1.9 mm [E] | Recess in the body: 102.3 mm wide, 4.1 mm deep (lip + disc of 2 mm + 0.2 mm) |
-| 6 | Window: flange diameter and thickness, bore of the flange, diameter of the trim ring | 130 × 12 mm, 113 mm (scaled from the drawing; the drawing says not to scale) | Depth of the pocket, position of the guard |
-| 7 | Single claw clamp: height, and the distance from its screw to the flange | Circle of 145 mm [V], shape [E] | Position of the four M8 threads |
-| 8 | Bulkhead clamp: one piece or two halves, outside diameter, height | 78 × 10 mm [E] | Diameter of the flat port face (85 mm). A clamp in one piece must go on the tee before the tee is installed |
-| 9 | SHV plug with its cable: height below the cathode cover | Base ring of 140 mm [E] | Height of the base ring |
+| 4 | Centering ring ISO100: outside and inside diameter of its lip, and how far the lip stands out | 102.0 mm, 98.8 mm [V], 1.9 mm [E] | Recess in the body: 102.3 mm wide, 4.1 mm deep (lip + disc of 2 mm + 0.2 mm) |
+| 5 | Window: flange diameter and thickness, bore of the flange, diameter of the trim ring | 130 × 12 mm, 113 mm (scaled from the drawing; the drawing says not to scale) | Depth of the pocket, position of the guard |
+| 6 | Single claw clamp: height, and the distance from its screw to the flange | Circle of 145 mm [V], shape [E] | Position of the four M8 threads |
+| 7 | Bulkhead clamp: one piece or two halves, outside diameter, height | 78 × 10 mm [E] | Diameter of the flat port face (85 mm). A clamp in one piece must go on the tee before the tee is installed |
+| 8 | SHV plug with its cable: height below the cathode cover | Base ring of 140 mm [E] | Height of the base ring |
 
 Not designed yet:
 
 | # | Item | Notes |
 |---|---|---|
-| 10 | 2D drawings of the body and the lid | Threads, the four seal faces, tolerances |
-| 11 | Shutter in front of the window | Only if the glass disc gets dark too fast. A steel flag that a magnet moves from the outside |
-| 12 | Cap with a sight slot | Only if the view of the plasma above the chimney is not sufficient |
-| 13 | Turbo pump on the KF40 port | About 38 L/s at the chamber with a pump of 66 L/s (estimate) |
+| 9 | 2D drawings of the body and the lid | Threads, the five seal faces (four on the body, one on the lid), tolerances |
+| 10 | Shutter in front of the window | Only if the glass disc gets dark too fast. A steel flag that a magnet moves from the outside. The shutter in front of the chip is item 1 of section 3 |
+| 11 | Cap with a sight slot | Only if the view of the plasma above the chimney is not sufficient |
+| 12 | Turbo pump on the KF40 port | About 38 L/s at the chamber with a pump of 66 L/s (estimate) |
 
 Only a test can answer:
 
 | # | Question | Estimate now |
 |---|---|---|
-| 14 | Leak rate of the custom body | Not known |
-| 15 | Does the plasma start and stay stable with the chimney? | Not known. Commercial sources have chimneys [S-CHIMNEY] |
-| 16 | Film on the glass disc for each run | 0 nm on straight paths; 13 nm of copper as the upper limit with gas collisions |
-| 17 | Film thickness at which the chimney loses flakes | Not known. The film grows by 0.9 µm of copper each run |
+| 13 | Leak rate of the custom body | Not known |
+| 14 | Does the plasma start and stay stable with the chimney? | Not known. Commercial sources have chimneys [S-CHIMNEY] |
+| 15 | Film on the glass disc for each run | 0 nm on straight paths; 13 nm of copper as the upper limit with gas collisions |
+| 16 | Film thickness at which the chimney loses flakes | Not known. The film grows by 0.9 µm of copper each run |
 
 ## 6. Sources that could not be read
 

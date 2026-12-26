@@ -44,13 +44,13 @@ Colours: red = high voltage, dark grey = earthed shield and cover, light grey = 
 | Insulator | PEEK | A flange of 12 mm with a neck. It is between the body and the base plate. It has an O-ring groove on its top face. |
 | Ground shield | Aluminium 6061 | An earthed tube around the stem and the clamp ring, with a gap of 1.5 mm. Its lip covers the clamp ring; only the target sees the plasma. |
 | Thermal pad | Silicone, 2 mm | Between the body and the cover. Heat goes through it; current does not. |
-| Cover | Aluminium 6061 | An earthed cup below the base plate. It closes the air side of the cathode. It carries the SHV jack and the spring contact. |
+| Cover | Aluminium 6061 | An earthed cup below the base plate. It closes the air side of the cathode. It carries the SHV jack and the spring contact. Three screws pull its rim on the base plate; this contact carries the heat and is an earth path. |
 | Contact shroud | PTFE tube | Around the spring contact. A finger cannot touch the contact when the cover is off. |
 
 Why these choices:
 
-- **No water cooling.** The largest heat is 16 W. It goes down the stem (11 K), through the pad (1.3 K) and into the cover and the base plate. The 3.6 kg of aluminium get 6 K warmer in a run of 20 minutes. A water circuit at high voltage is a hazard and a source of leaks; this design does not need it.
-- **Magnets in air.** They do not gas out into the vacuum, they can be changed without a vent, and they stay below 60 °C in continuous operation (calculated). The magnets are the SH grade, good to 150 °C [S-MAGNET].
+- **No water cooling.** The largest heat is 16 W. It goes down the stem (14 K), through the pad (1.4 K), through the cover (4 K) and into the base plate. The 2.9 kg of aluminium get 7.4 K warmer in a run of 20 minutes. The three cover screws pull the rim of the cover on the plate. The rim is the only stop, so this contact is always closed. Its thermal resistance is not known; the first run at full current measures the cover temperature ([02-safety.md](02-safety.md), section 8). A water circuit at high voltage is a hazard and a source of leaks; this design does not need it.
+- **Magnets in air.** They do not gas out into the vacuum, they can be changed without a vent, and they stay at about 55 °C in continuous operation (calculated; the resistance of the contact between the cover and the plate is not in this number). The magnets are the SH grade, good to 150 °C [S-MAGNET].
 - **Two O-rings only.** Both are flat face seals with standard sizes (AS568-131 and AS568-138) and groove sizes from the maker's handbook [S-ORING]. The atmosphere presses both seals together (162 N and 252 N).
 - **One standard target size.** A disc of 1 inch × 1/8 inch is a stock size for all common metals.
 - **The same cathode fits design B** and any other chamber with a flat plate of 13 mm: one hole of 48.4 mm, six M4 threads and three M3 threads.
@@ -117,7 +117,7 @@ Each step was examined in the CAD model for the path of the part and for tool ac
 2. Insulator on the base plate from below, with its O-ring in the groove on top: three M4 × 16 screws from below. The legs are 100 mm from the centre; the screws are 48 mm from the centre; a hex key has free access.
 3. Ground shield on the base plate from above: three vented M3 × 10 screws. Do this before the cross is on the plate.
 4. Body with target, clamp ring, magnets and rod from below: six M4 × 10 screws.
-5. Pad, three spacers, cover: three M4 × 35 screws from below.
+5. Pad and cover: three M4 × 35 screws from below. Tighten them in turns until the rim of the cover is on the base plate all around. There are no spacers: the rim is the only stop.
 6. Centering ring and cross on the base plate. Four single claw clamps on M8 studs with nuts. A 13 mm open wrench turns the nuts from the side; the two clamps below the side ports have 58 mm between the plate and the tube of the side port.
 7. Reducers, window, tee, valve, gauge, vacuum switch, gas line.
 8. Earth wire from the base plate to the supply. Earth wire from the lid to the base plate.

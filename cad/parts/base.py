@@ -14,7 +14,7 @@ from . import cathode as C
 def cathode_holes(part):
     """Cut the holes for the cathode in a plate whose vacuum face is at z = 0 and air face at z = -PLATE_T."""
     part -= cyl("z", P.PLATE_HOLE, -P.PLATE_T, 0)
-    for x, y in circle_points(P.INS_PCD, 6, C.SPACER_ANGLE):      # M4 threads from the air side
+    for x, y in circle_points(P.INS_PCD, 6, C.COVER_ANGLE):      # M4 threads from the air side
         part -= cyl("z", P.M4_TAP, -P.PLATE_T, -P.PLATE_T + P.BLIND_M4, x, y)
     for x, y in circle_points(P.SHIELD_PCD, 3, 90):               # M3 threads from the vacuum side
         part -= cyl("z", P.M3_TAP, -6.0, 0, x, y)

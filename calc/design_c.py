@@ -4,22 +4,21 @@ Run from the repository root:  uv run python -m calc.design_c
 Output: a table on the terminal, and docs/numbers-c.md.
 
 All dimensions come from cad/params.py and all masses from the CAD parts, so this file cannot
-disagree with the model. The physics functions and constants come from calc/physics.py.
+disagree with the model. The physics functions, the constants and the numbers of design A come from
+calc/physics.py.
 """
-from math import cos, log, pi, sin, sqrt
+from math import pi, sqrt
 from pathlib import Path
 
 import numpy as np
 
 from cad import params as P
-from cad.parts import cathode as C, chamber_c as K, substrate
+from cad.parts import cathode as C, chamber_c as K
 
 from . import physics as F
 
 ROOT = Path(__file__).resolve().parent.parent
-RHO_AL, RHO_STEEL = 2700.0, 7850.0                  # kg/m3
-RUN_S = 20 * 60                                     # one run: 20 minutes
-G = 9.81
+RUN_S, G, kg, plate = F.RUN_S, F.G, F.kg, F.plate
 
 # --- Shadow geometry, heights above the surface of a new target (mm) ---
 LIP0 = C.Z_SHIELD_LIP - C.Z_TARGET                  # lower side of the shield lip
@@ -29,10 +28,6 @@ R_CHIMNEY = P.CHIMNEY_ID / 2
 R_TARGET = P.EXPOSED_D / 2                          # the part of the target that the clamp ring leaves free
 Y_DISC = P.C_POCKET_Y - P.C_RECESS                  # inner face of the glass disc, from the chamber axis
 H_WINDOW = P.C_WINDOW_Z - C.Z_TARGET                # window axis above the target surface
-
-
-def kg(solid, rho=RHO_AL):
-    return solid.volume * 1e-9 * rho
 
 
 def target_points(n_r=14, n_phi=36):
@@ -91,13 +86,42 @@ def film_ratio(point, normal, h_chimney):
     return flux(np.array(point), normal, seen) / flux(chip, (0, 0, -1), np.ones(len(t), bool))
 
 
+def in_view(rho, h, h_chimney):
+    """Exact test, with no grid on the target: does a point at the distance rho from the axis and at the
+    height h see a part of the target?
+
+    Seen from the point, each round opening shows a disc of the target plane. The centres of these discs and
+    of the target are on one line. Discs with their centres on one line have a common point if and only if
+    their intervals on that line have a common point. The line goes from the axis to the point (+ = to the point).
+    """
+    lo, hi = np.full_like(rho, -R_TARGET), np.full_like(rho, R_TARGET)
+    for level, radius in ((LIP0, R_LIP), (LIP1, R_LIP), (h_chimney, R_CHIMNEY)):
+        with np.errstate(divide="ignore", invalid="ignore"):
+            lo = np.maximum(lo, (-rho * level - radius * h) / (h - level))
+            hi = np.minimum(hi, (-rho * level + radius * h) / (h - level))
+    return (h > h_chimney) & (lo < hi)
+
+
+def disc_points(n_rim=3600, n=201):
+    """Points on the glass disc as (distance from the axis, height above the target): the rim and a grid."""
+    r = P.C_WINDOW_BORE / 2
+    a = 2 * pi * np.arange(n_rim) / n_rim
+    x, z = r * np.cos(a), r * np.sin(a)
+    xs = np.linspace(-r, r, n)
+    xx, zz = np.meshgrid(xs, xs)
+    keep = xx ** 2 + zz ** 2 <= r * r
+    x, z = np.concatenate((x, xx[keep])), np.concatenate((z, zz[keep]))
+    return np.hypot(x, Y_DISC), z + H_WINDOW
+
+
 def lowest_chimney():
-    """Smallest chimney height for which no point of the glass disc sees the target."""
-    w = window_points()
-    for h10 in range(80, 400):
-        if seen_fraction(w, h10 / 10).max() == 0:
-            return h10 / 10
-    return None
+    """Smallest chimney height for which no point of the glass disc sees the target. Exact test, bisection."""
+    rho, h = disc_points()
+    lo, hi = LIP1, float(h.max())                   # at hi the chimney is as high as the top of the disc
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if in_view(rho, h, mid).any() else (lo, mid)
+    return hi
 
 
 def escape(h_chimney, ring=F.TRACK_R * 1000, n_u=200, n_phi=180):
@@ -122,13 +146,6 @@ def sputtered_mm3(material, current=F.I_MAX, volts=F.V_RUN, seconds=RUN_S):
     return atoms / F.atom_density(rho, molar) * 1e9
 
 
-def plate(radius_m, t_m, modulus=69e9, nu=0.33):
-    """Round plate, simply supported at the radius, 1 atm on one side: centre sag (m) and largest stress (Pa)."""
-    d = modulus * t_m ** 3 / (12 * (1 - nu ** 2))
-    return ((5 + nu) / (64 * (1 + nu)) * F.ATM * radius_m ** 4 / d,
-            3 * (3 + nu) / 8 * F.ATM * radius_m ** 2 / t_m ** 2)
-
-
 def report():
     rows = []
     add = lambda name, value, note="": rows.append((name, value, note))
@@ -136,11 +153,12 @@ def report():
     # ---------------------------------------------------------------- size and mass
     add("**Size and mass**", "", "")
     m_body, m_lid = kg(K.body()), kg(K.lid())
-    rods = 3 * pi / 4 * 0.004 ** 2 * (K.Z_LID - (P.THROW + C.Z_TARGET) + 8) / 1000 * RHO_STEEL
-    m_lid_group = m_lid + rods + kg(substrate.holder()) + kg(substrate.frame()) + 0.10
+    m_lid_group = F.lid_group_kg(K.lid(), K.Z_LID - (P.THROW + C.Z_TARGET) + 8)
+    m_lid_a, lift_a = F.lid_a()
     add("Body, aluminium", f"{m_body:.1f} kg", f"{P.C_OD:.0f} mm diameter × {P.C_H:.0f} mm, bore {P.C_BORE:.0f} mm")
     add("Lid alone", f"{m_lid:.2f} kg")
-    add("Lid with knob, rods, chip holder and frame", f"{m_lid_group:.2f} kg", "the knob is 0.10 kg [E]")
+    add("Lid with knob, rods, chip holder and frame", f"{m_lid_group:.2f} kg",
+        f"the knob is {P.KNOB_KG:.2f} kg [E]; design A: {m_lid_a:.2f} kg")
     volume = (pi / 4 * P.C_BORE ** 2 * K.Z_LID + pi / 4 * P.C_WINDOW_BORE ** 2 * (P.C_POCKET_Y - P.C_BORE / 2 + 10)
               + pi / 4 * P.KF40_PORT ** 2 * (P.C_PORT_FLAT_Y - P.C_BORE / 2)) / 1e6
     add("Volume of the chamber, parts inside not subtracted", f"{volume:.1f} L", "design A: about 3 L")
@@ -151,10 +169,10 @@ def report():
     add("**Forces from the atmosphere**", "", "")
     d_seal = (P.LID_ORING[0] + P.LID_ORING[1]) / 1000
     a_seal = pi / 4 * d_seal ** 2
-    add(f"Force on the lid (seal {d_seal*1000:.0f} mm)", f"{F.ATM*a_seal:.0f} N", f"{F.ATM*a_seal/G:.0f} kgf")
-    lift = m_lid_group * G / a_seal
+    add(f"Force on the lid (seal {d_seal*1000:.1f} mm)", f"{F.ATM*a_seal:.0f} N", f"{F.ATM*a_seal/G:.0f} kgf")
+    lift = F.lift_pa(m_lid_group, d_seal)
     add("Pressure above the atmosphere that lifts the lid (no clamps)", f"{lift/1000:.2f} kPa",
-        f"the lid is the pressure relief; design A: 0.46 kPa")
+        f"the lid is the pressure relief; design A: {lift_a/1000:.2f} kPa")
     a_view = pi / 4 * (P.HALO_VIEW / 1000) ** 2
     add(f"Force on the window glass (view {P.HALO_VIEW:.0f} mm)", f"{F.ATM*a_view:.0f} N", f"{F.ATM*a_view/G:.0f} kgf")
     add("Force on the window glass to the outside, at the pressure that lifts the lid", f"{lift*a_view:.1f} N",
@@ -179,10 +197,14 @@ def report():
     add("**Chimney: straight-line paths from the target (no gas collisions)**", "", "")
     w = window_points()
     h_min = lowest_chimney()
+    assert P.CHIMNEY_H > h_min, "the chimney of the model is too low: a part of the glass disc sees the target"
+    assert not in_view(*disc_points(), P.CHIMNEY_H).any()
     add("Lowest chimney that puts all of the glass disc in shadow", f"{h_min:.1f} mm above the target",
-        f"opening {P.CHIMNEY_ID:.0f} mm; glass disc {Y_DISC:.1f} mm from the axis, {P.C_WINDOW_BORE:.0f} mm wide")
+        f"exact, from the ray between the far edge of the target and the top of the disc; opening {P.CHIMNEY_ID:.0f} mm; "
+        f"glass disc {Y_DISC:.1f} mm from the axis, {P.C_WINDOW_BORE:.0f} mm wide")
     add("Chimney in the model", f"{P.CHIMNEY_H:.0f} mm above the target", f"{P.CHIMNEY_H - h_min:.1f} mm more than the lowest")
-    add("Part of the target that the glass disc sees, with the chimney", f"{seen_fraction(w, P.CHIMNEY_H).max()*100:.0f} %")
+    add("Part of the target that the glass disc sees, with the chimney", f"{seen_fraction(w, P.CHIMNEY_H).max()*100:.0f} %",
+        "the exact test gives the same result for the rim of the disc and for a grid of points on it")
     no = seen_fraction(w, LIP1 + 0.01)
     add("Part of the target that the glass disc sees, with the lip only", f"up to {no.max()*100:.0f} %",
         f"{(no > 0).mean()*100:.0f} % of the disc area sees the target")
@@ -242,14 +264,8 @@ def report():
         "design A with its ISO100 port: 50 L/s in the estimate of numbers.md")
 
     # ---------------------------------------------------------------- heat
-    p_heat = F.I_MAX * 600 * F.HEAT_FRACTION
-    add(f"**Heat ({p_heat:.0f} W into the cathode: 600 V, 30 mA, 90 %)**", "", "")
-    mass = m_body + kg(C.body()) + kg(C.cover()) + kg(C.rod())
-    add(f"Rise in a 20 minute run with no heat loss ({mass:.1f} kg of aluminium)", f"{p_heat*RUN_S/(mass*900):.1f} K",
-        "design A: 6 K")
     area = pi * P.C_OD * P.C_H / 1e6
-    add(f"Rise in continuous operation, still air ({area:.2f} m² of body wall, 8 W/m²·K)", f"{p_heat/(8*area):.0f} K",
-        "design A: 14 K")
+    F.heat_rows(add, m_body, "body", "floor of the body", area, "body wall", cover_in_air=False)
 
     # ---------------------------------------------------------------- stability
     add("**Stability on the bench [E: masses of the bought parts]**", "", "")

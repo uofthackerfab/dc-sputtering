@@ -36,11 +36,11 @@ Each line compares the two designs from the data only.
 | Wall material | Stainless steel: bends, does not shatter | Glass: shatters. The maker rates it for vacuum, with the words "Do not use with heat or pressure applications" [S-PYREX] |
 | Largest glass area | Window, 41 mm | Jar, 260 mm × 305 mm |
 | Guard | Polycarbonate disc of 70 mm | Cage around the full jar; the operator must not run without it |
-| Pressure above the atmosphere | The lid lifts at 0.5 kPa | The jar lifts at about 0.8 kPa (jar of about 4 kg, estimate). A jar that lifts can fall |
+| Pressure above the atmosphere | The lid lifts at 0.6 kPa | The jar lifts at about 0.8 kPa (jar of about 4 kg, estimate). A jar that lifts can fall |
 | Earthed wall around the plasma | Yes, all sides | No. Glass is an insulator. The earth is the base plate only |
 | Light from the plasma | Through a small window | In all directions |
 | Heat and thermal shock | Not a problem | Glass can crack when its temperature changes fast [S-WINDOW-IV] |
-| Handling | The operator lifts a lid of 0.45 kg | The operator lifts a glass jar of about 4 kg for each chip, with the guard |
+| Handling | The operator lifts a lid of 0.6 kg | The operator lifts a glass jar of about 4 kg for each chip, with the guard |
 | View of the process | Small | Very good |
 | Room inside | Diameter 97 mm | Diameter 248 mm: larger chips, more than one cathode |
 | Volume to pump | 3 litres | 14 litres |

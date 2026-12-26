@@ -127,7 +127,7 @@ The supply must meet the seven requirements of [02-safety.md](02-safety.md), sec
 | 6 | O-ring AS568-138, FKM 75 | 1 (buy 10) | The O-Ring Store | about US$1 | 53.64 × 2.62 mm |
 | 7 | Thermal pad, silicone, 150 × 150 × 2.0 mm, 6.2 W/m·K | 1 | DigiKey, t-Global TG-A6200-150-150-2.0 | US$42.86, 544 in stock | Breakdown 10 kV/mm or more [S-PAD] |
 | 8 | Vented screw M3 × 10, stainless, pack of 5 | 1 | McM 93235A313 | $12.18 | For the ground shield. A vented screw lets the air out of its blind hole |
-| 9 | Screws M4 × 10 (6), M4 × 16 (3), M4 × 35 (3), M8 studs and nuts (4), spacers 8 × 10 mm for M4 (3), threaded rod M4 (3 × 100 mm) with nuts, stainless | 1 set | McM or any | CAN$40 [E] | |
+| 9 | Screws M4 × 10 (6), M4 × 16 (3), M4 × 35 (3), M8 studs and nuts (4), threaded rod M4 (3 × 100 mm) with nuts, stainless | 1 set | McM or any | CAN$40 [E] | |
 | 10 | Target, aluminium 99.99 %, 1.00 × 0.125 inch | 1 | KJL EJTALXX401A2 | Can $136.00 | |
 | 11 | Target, copper 99.99 %, 1.00 × 0.125 inch | 1 | KJL EJTCUXX401A2 | Can $113.60 | The first runs use copper |
 | 12 | Face pin spanner, adjustable | 1 | any | CAN$30 [E] | For the clamp ring and the magnet rod |
@@ -179,6 +179,6 @@ The window price is from the maker page on 2026-12-26.
 
 | Group | Design A | Design C |
 |---|---|---|
-| Chamber parts from vendors (section 2, lines 1 to 7) | about CAN$3,100 | about CAN$900 (window converted at 1.4 [E]) |
+| Chamber parts from vendors (design A: section 2, lines 1 to 7. Design C: this section, lines 1 and 3 to 8, with the quantities to buy) | about CAN$3,100 | about CAN$930 (prices in US$ converted at 1.4 [E]) |
 | Other vacuum parts (section 2, lines 8 to 16) | about CAN$2,000 [E] | the same |
 | Custom parts | not quoted; estimate CAN$800 to 1,500 | not quoted. The body is one part of 11 kg from a bar of about 25 kg; no estimate is given |

@@ -47,7 +47,7 @@ To: JLCCNC (upload on the web page, with this text as the note) and ProtoShop, T
 >
 > Other faces: as machined, no anodizing, no coating, no bead blast. Clean with no oil in the bore.
 >
-> Questions: Can you make the body from one piece? Can you give Ra 0.4 µm on the five seal faces, and how do you measure it? What are the price and the time to make the parts, and the cost of transport to Toronto, Canada?
+> Questions: Can you make the body from one piece? Can you give Ra 0.4 µm on the five seal faces (four on the body, one on the lid), and how do you measure it? What are the price and the time to make the parts, and the cost of transport to Toronto, Canada?
 >
 > Thank you,
 > [name]

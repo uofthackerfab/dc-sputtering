@@ -46,18 +46,23 @@ This file is made by `uv run python -m calc.physics`. Do not edit it by hand.
 | Largest discharge power at 600 V | 18 W |  |
 | Current density on the erosion ring (about 1 cm²) | 30 mA/cm² | usual range: 4 to 60 mA/cm² |
 | **Heat (16 W into the cathode: 600 V, 30 mA, 90 %)** |  |  |
-| Temperature drop along the cathode stem (aluminium 6061, 75 mm) | 11 K |  |
-| Temperature drop across the thermal pad (1.7 mm, 6.2 W/m·K) | 1.3 K |  |
-| Rise in a 20 minute run with no heat loss (3.6 kg of aluminium) | 6 K | the metal mass stores the heat of one run |
-| Rise in continuous operation, still air (0.14 m² of plate and cover, 8 W/m²·K) | 14 K |  |
+| Temperature drop along the cathode stem (aluminium 6061, 97 mm) | 14 K |  |
+| Temperature drop across the thermal pad (1.7 mm, 6.2 W/m·K) | 1.4 K |  |
+| Temperature drop in the cover, floor and wall | 4 K | the resistance of the contact between the rim of the cover and the base plate is not in this number |
+| Rise in a 20 minute run with no heat loss (2.9 kg of aluminium: cathode body, rod, cover, base plate) | 7.4 K | the cover screws pull the rim of the cover on the base plate |
+| Rise in continuous operation, still air (0.135 m² of base plate, two faces, and cover, 8 W/m²·K) | 15 K |  |
+| Magnets in continuous operation, room at 20 °C: sum of the four numbers | 55 °C | limit of the magnets: 150 °C [S-MAGNET] |
+| **Heat in a fault: no contact between the rim of the cover and the base plate [E]** |  |  |
+| Rise of the cathode alone in a 20 minute run (0.58 kg: body, rod, cover) | 37 K | the cover is then at about 57 °C, the magnets at about 71 °C. The test of the cover temperature compares with this number |
+| Rise in continuous operation: the cover to the air (0.020 m²), and the insulator to the base plate | 71 K | the magnets are then at about 105 °C |
 | **Forces from the atmosphere** |  |  |
-| Force on the lid (seal 110 mm) | 963 N | 98 kgf |
-| Force on the KF40 viewport (41 mm) | 134 N | 14 kgf |
-| Force on the insulator seal (56 mm) | 252 N | 26 kgf |
-| Force on the cathode body seal (45 mm) | 162 N | 17 kgf |
-| Pressure above the atmosphere that lifts the lid (0.45 kg, no clamps) | 0.46 kPa | the lid is the pressure relief |
+| Force on the lid, seal 110 mm | 963 N | 98 kgf |
+| Force on the KF40 viewport, 41 mm | 134 N | 14 kgf |
+| Force on the insulator seal, 56 mm | 252 N | 26 kgf |
+| Force on the cathode body seal, 45 mm | 162 N | 17 kgf |
+| Pressure above the atmosphere that lifts the lid (0.59 kg with knob, rods, chip holder and frame; no clamps) | 0.61 kPa | the lid is the pressure relief; the knob is 0.10 kg [E] |
 | **Plates (aluminium 6061-T6, yield 276 MPa [S-AL])** |  |  |
-| Lid, 12 mm, seal radius 55 mm: sag, stress | 12 µm, 5 MPa | safety factor 58 |
+| Lid, 12 mm, 9 mm at the recess, seal radius 55 mm: sag, stress | 12 µm, 5 MPa | safety factor 58 |
 | Base plate of design A, 13 mm at the recess: sag, stress | 4 µm, 2 MPa | safety factor 122 |
 | Base plate of design B, 16 mm, bell jar radius 130 mm: sag, stress | 69 µm, 8 MPa | safety factor 33 |
 | **Pumping** |  |  |

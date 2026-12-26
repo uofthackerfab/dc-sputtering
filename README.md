@@ -84,7 +84,7 @@ The design follows six rules. [docs/02-safety.md](docs/02-safety.md) gives the e
 2. An earthed chamber, an earthed cover and a coaxial cable enclose all high-voltage parts. No person can touch them.
 3. The supply can give high voltage only when the chamber is in a vacuum. A vacuum switch and a gauge relay are in the enable circuit of the supply.
 4. The chamber cannot hold a pressure above the atmosphere, because the lid has no clamps.
-5. The design has no large glass part. The chamber is metal and has one rated window behind a polycarbonate guard: 40 mm in design A, 88 mm in design C.
+5. The design has no large glass part. The chamber is metal and has one rated window behind a polycarbonate guard: 41 mm in design A, 88 mm in design C.
 6. All mains-voltage equipment is bought and certified. The design has no custom mains wiring.
 
 ## Main numbers
@@ -94,7 +94,7 @@ The design follows six rules. [docs/02-safety.md](docs/02-safety.md) gives the e
 | Target | Disc of 1.00 inch × 0.125 inch |
 | Supply | 0 to −1 kV, 30 mA at most, current control |
 | Largest power | 12 W at 400 V, 18 W at 600 V |
-| Cooling | No water. Design A: the heat goes into 3.6 kg of aluminium, 6 K rise in 20 minutes. Design C: 11.7 kg, 1.8 K |
+| Cooling | No water. Design A: the heat goes into 2.9 kg of aluminium, 7.4 K rise in 20 minutes. Design C: 11.7 kg, 1.8 K. Three screws pull the rim of the cathode cover on the plate; this contact carries the heat |
 | Argon pressure | 5 to 30 mTorr |
 | Distance from the target to the chip | 60 mm, adjustable from 40 to 100 mm |
 | Chip | Square, 32 mm at most |
@@ -103,7 +103,7 @@ The design follows six rules. [docs/02-safety.md](docs/02-safety.md) gives the e
 | Magnetic field on the target | 480 to 555 G on a ring of 5.1 to 5.6 mm radius (model) |
 | Chamber | Design A: ISO-K DN100 four-way cross, about 3 litres. Design C: aluminium body, bore 150 mm, 3.7 litres |
 | Size with the pump line parts | Design A: 297 × 547 × 454 mm. Design C: 287 × 454 × 398 mm |
-| Pressure that lifts the lid | 0.46 kPa above the atmosphere, in both designs |
+| Pressure that lifts the lid | Design A: 0.61 kPa above the atmosphere. Design C: 0.46 kPa |
 | Pump | Oil rotary pump for the first version. Clean aluminium needs a turbo pump later |
 | Cost of the parts, without the supply and the pump | Design A: about CAN$11,000. About a third of this sum is estimates. Design C: about CAN$2,200 less for bought chamber parts; its body is not quoted |
 

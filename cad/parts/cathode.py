@@ -10,6 +10,8 @@ Parts, from the chamber to the air side:
   insulator       PEEK flange between the body (high voltage) and the plate (earth).
   pad             silicone thermal pad: lets heat through, insulates.
   cover           earthed aluminium cup. It carries the SHV jack. With the cover off, the body has no supply.
+                  Three screws pull its rim on the plate. The rim is the only stop, so it always touches the
+                  plate: this contact carries the heat of the cathode into the plate.
   shroud          PTFE tube around the spring contact in the cover. A finger cannot touch the contact.
 """
 from build123d import Rot
@@ -31,7 +33,7 @@ SHIELD_OD = SHIELD_ID + 2 * P.SHIELD_WALL
 Z_SHIELD_LIP = Z_RING_TOP + P.SHIELD_GAP      # lower side of the shield lip
 Z_MAGNET_TOP = Z_BORE - P.MAGNET_PLAY
 Z_YOKE = Z_MAGNET_TOP - P.OUTER_H             # top of the yoke
-SPACER_ANGLE, SCREW_ANGLE = 30, 90            # start angles of the cover spacers and the insulator screws
+COVER_ANGLE, SCREW_ANGLE = 30, 90             # start angles of the cover screws and the insulator screws
 
 
 def _groove(z_face, oring, down=True):
@@ -66,7 +68,7 @@ def insulator():
     for x, y in circle_points(P.INS_PCD, 3, SCREW_ANGLE):                     # three screws hold it on the plate
         part -= cyl("z", P.M4_CLEAR, Z_INS, Z_PLATE, x, y)
         part -= cyl("z", P.M4_HEAD_D + 0.6, Z_INS, Z_INS + P.INS_HEAD_POCKET, x, y)
-    for x, y in circle_points(P.INS_PCD, 3, SPACER_ANGLE):                    # the three cover screws go through
+    for x, y in circle_points(P.INS_PCD, 3, COVER_ANGLE):                    # the three cover screws go through
         part -= cyl("z", P.M4_CLEAR, Z_INS, Z_PLATE, x, y)
     return part
 
@@ -74,7 +76,7 @@ def insulator():
 def clamp_ring():
     part = tube("z", P.RING_NUT_D, P.THREAD_D, P.TARGET_Z - P.THREAD_L + 1, Z_TARGET)
     part += tube("z", P.RING_NUT_D, P.EXPOSED_D, Z_TARGET, Z_RING_TOP)
-    for x in (-15.5, 15.5):                                                   # holes for a face pin spanner
+    for x in (-P.KEY_PIN_X, P.KEY_PIN_X):                                     # holes for a face pin spanner
         part -= cyl("z", 2.2, Z_RING_TOP - 2.0, Z_RING_TOP, x, 0)
     return part
 
@@ -128,12 +130,17 @@ def pad():
     return tube("z", P.PAD_D, P.PAD_HOLE, Z_FLOOR, Z_BODY)
 
 
-def spacers():
-    """Three plain spacers between the insulator and the cover floor. The cover screws go through them."""
+def earth_screws():
+    """The earthed screws near the collar, for the check of the gaps: the shanks of the three cover screws
+    between the cover floor and the plate, and the three insulator screws with their heads. The parts in
+    the threads of the plate are not in this model."""
     out = None
-    for x, y in circle_points(P.INS_PCD, 3, SPACER_ANGLE):
-        s = tube("z", P.SPACER_D, P.M4_CLEAR, Z_FLOOR, Z_INS, x, y)
+    for x, y in circle_points(P.INS_PCD, 3, COVER_ANGLE):
+        s = cyl("z", 4.0, Z_FLOOR - P.COVER_FLOOR, Z_PLATE, x, y)
         out = s if out is None else out + s
+    z_head = Z_INS + P.INS_HEAD_POCKET
+    for x, y in circle_points(P.INS_PCD, 3, SCREW_ANGLE):
+        out += cyl("z", P.M4_HEAD_D, z_head - P.M4_HEAD_H, z_head, x, y) + cyl("z", 4.0, z_head, Z_PLATE, x, y)
     return out
 
 
@@ -141,7 +148,7 @@ def cover():
     z0 = Z_FLOOR - P.COVER_FLOOR
     part = cyl("z", P.COVER_D, z0, Z_FLOOR)
     part += tube("z", P.COVER_D, P.COVER_D - 2 * P.COVER_WALL, Z_FLOOR, Z_PLATE)
-    for x, y in circle_points(P.INS_PCD, 3, SPACER_ANGLE):
+    for x, y in circle_points(P.INS_PCD, 3, COVER_ANGLE):
         part -= cyl("z", P.M4_CLEAR, z0, Z_FLOOR, x, y)
     part -= cyl("z", P.SHV_THREAD, z0, Z_FLOOR)                               # thread for the SHV jack
     return part

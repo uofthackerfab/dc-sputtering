@@ -28,7 +28,7 @@ Cut through the middle:
 | Window: Ideal Vacuum HALO ISO-100, view 88 mm | Front, in a flat pocket | The operator sees the space between the target and the chip |
 | Glass disc, 100 × 2 mm | In the window recess, on the vacuum side | Takes the metal in place of the window. It is a wear part |
 | Guard: polycarbonate plate, 140 × 144 × 5.6 mm | 35 mm in front of the flat face | Stops pieces of glass, and keeps hard objects away from the window |
-| Lid: aluminium disc, 220 × 10 mm, with the chip holder | Top | The chip hangs with its face down, 60 mm above the target. The lid has no clamps |
+| Lid: aluminium disc, 220 × 10 mm, with a centring boss of 3 mm and the chip holder | Top | The chip hangs with its face down, 60 mm above the target. The lid has no clamps |
 | Shield tube and shield cap | Around the cathode stem | The earthed shield, now in two parts. The cap has a chimney and comes off from above |
 | Pump port, KF40 | Rear, 45 mm above the floor | Tee, valve, gauge, vacuum switch and gas inlet, as in design A |
 | Base ring, 200 mm diameter × 140 mm | Below the body | Carries the body. It encloses the cathode cover and the cable. An opening at the rear lets the cable out |
@@ -39,11 +39,11 @@ Size with the pump line parts: 287 mm wide, 454 mm deep, 398 mm high. Design A i
 
 - **One body with no welds.** A chamber from sheet or tube needs welds that must be leak-tight. A body from one bar needs only turning and milling, and it has no joint between wall and floor. The material must be wrought bar or plate, not a casting: a casting can have pores that leak.
 - **Bore of 150 mm.** A hand goes in from the top and gets to the target (CAD check: a hand of 100 × 45 mm with two fingers at the clamp ring). All service is then from the top, with the high-voltage cover closed.
-- **Thick wall (35 mm).** The wall holds the window pocket, the port face and all threads, so the body needs no flanges and no inserts. It is also the heat sink: 11.7 kg of aluminium get 1.8 K warmer in a run of 20 minutes.
+- **Thick wall (35 mm).** The wall holds the window pocket, the port face and all threads, so the body needs no flanges and no inserts. It is also the heat sink: 11.7 kg of aluminium get 1.8 K warmer in a run of 20 minutes. The cover screws pull the rim of the cathode cover on the floor of the body; this contact carries the heat.
 - **A bought, rated window.** The maker gives its limits in writing [S-HALO]. A custom glass window would have no rating.
 - **A flat pocket for the window.** The pocket is 27 mm deep at its centre and stops 30 mm below the rim, so the rim stays a full ring for the lid seal. The window is 26 mm thick [S-HALO]. Its trim ring ends 2.9 mm outside the round outline; the guard ends 13.6 mm outside. The window cannot be fully inside the outline: a deeper pocket would cut into the bore.
 - **One port, at the rear and low.** The shield tube is between the port and the target, so no metal goes into the pump line. The position of the gas inlet does not matter: at 10 mTorr, diffusion mixes the gas much faster than the flow moves it (Péclet number 0.03, [numbers-c.md](numbers-c.md)).
-- **A lid with no clamps.** As in design A, the lid is the pressure relief. It lifts at 0.46 kPa above the atmosphere. This is the same value as design A. During a run, the atmosphere holds it with 2,980 N.
+- **A lid with no clamps.** As in design A, the lid is the pressure relief. It lifts at 0.46 kPa above the atmosphere (design A: 0.61 kPa). During a run, the atmosphere holds it with 2,980 N.
 - **A base ring, not legs.** The ring closes the space around the cathode cover and the high-voltage cable. The tool cannot fall over easily: a force of 59 N down on the end of the pump valve is necessary (estimate).
 
 ## 4. The window
@@ -75,7 +75,7 @@ The ground shield of design A is one tube. The clamp ring of the target cannot g
 
 The cap has a **chimney**: a tube of 32 mm inside diameter that stands 24 mm above the target surface. Commercial sputter sources have such chimneys [S-CHIMNEY]. Its functions:
 
-1. **No straight path from the target to the window.** The calculation follows rays from each point of the target to each point of the glass disc. A chimney of 20.7 mm puts all of the disc in shadow; the design uses 24 mm. With the lip only, 55 % of the disc area sees the target, and the largest film on the disc is 36 nm of copper in one run.
+1. **No straight path from the target to the window.** The calculation makes an exact test of the rays from the target to the glass disc. The lowest chimney that puts all of the disc in shadow is 21.5 mm: the ray from the far edge of the target to the top of the disc decides it. The design uses 24 mm, so the margin is 2.5 mm. With the lip only, 55 % of the disc area sees the target, and the largest film on the disc is 36 nm of copper in one run.
 2. **The cap takes the metal that would go on the walls.** Of all sputtered atoms, 31 % stop on the lip (as in design A), 40 % stop in the chimney and 29 % go out to the chip, the holder and the lid.
 3. **No loss at the chip.** At 60 mm and at 100 mm, each point of the chip sees the same part of the target as with the lip only. At 40 mm, a corner of the chip sees 81 % in place of 88 %.
 
@@ -93,7 +93,7 @@ The film on the inside of the chimney grows by about 0.9 µm of copper in each r
 | Arcs | Oxide on a new target [S-ARC]; flakes; a wrong gap | Gap of 1.5 mm at all places; current limit of the supply; cap changed before its film is thick | Flakes from the chimney (section 5) |
 | Short circuit of the cathode | Metal film across the insulator | The insulator is below the floor, in air. No sputtered metal gets to it | — |
 | Metal on the window | Straight paths from the target; atoms that the gas scatters | Chimney for the straight paths; glass disc for the scattered atoms | The disc is a wear part. Its interval is not known |
-| Hot magnets | Heat from the target | Magnets in air, in the cathode of design A; 11.7 kg of aluminium as the heat sink; magnets of the SH grade, good to 150 °C [S-MAGNET] | Calculated only: below 60 °C in continuous operation |
+| Hot magnets | Heat from the target | Magnets in air, in the cathode of design A; 11.7 kg of aluminium as the heat sink; magnets of the SH grade, good to 150 °C [S-MAGNET] | Calculated only: 53 °C in continuous operation. The thermal resistance of the contact between the cathode cover and the floor is not in this number (section 13, item 9) |
 | Air and water in the film | Leaks; water on the walls; trapped volumes | One body with no welds; three seals on the chamber in place of five; vented screws; slots behind the disc; the rim inside the lid seal is 0.5 mm lower, so no closed gap; argon vent | A rotary pump alone gives bad aluminium films ([01-physics.md](01-physics.md), section 8) |
 | Pump oil in the film | Oil vapour from the pump | Foreline trap and pump valve, as in design A | — |
 | Metal of an earlier run in the film | Old film on parts near the target | One cap for each metal. The cap holds 71 % of the metal | Film on the chip holder and the lid |
@@ -142,7 +142,7 @@ The sequence of design A applies ([03-design-a.md](03-design-a.md), section 5), 
 ## 10. Assembly sequence
 
 1. Put the body on the bench with its top down, on a clean soft cloth. The lid O-ring is not in its groove.
-2. Insulator with its O-ring: three M4 × 16 screws. Cathode body with target, clamp ring, magnets and rod: six M4 × 10 screws. Pad, three spacers, cover: three M4 × 35 screws. These are the steps of design A.
+2. Insulator with its O-ring: three M4 × 16 screws. Cathode body with target, clamp ring, magnets and rod: six M4 × 10 screws. Pad and cover: three M4 × 35 screws, tightened in turns until the rim of the cover is on the floor all around. These are the steps of design A.
 3. Base ring: four M6 × 20 screws with washers. A long hex key goes in through the open end of the ring (CAD check).
 4. Turn the tool over. It weighs about 13 kg; two hands on the body, not on the base ring.
 5. Shield tube from above: three vented M3 × 10 screws. Shield cap: three M3 × 8 screws.
@@ -159,7 +159,7 @@ The STEP files are in `step/`. The cathode parts 01 to 05, 07 to 09, 12 and 13 o
 | File | Part | Material | Size (mm) | Mass | Notes for the machine shop |
 |---|---|---|---|---|---|
 | `c1_body` | Body | Aluminium 6061-T6, wrought bar or plate, no casting | 220 × 220 | 11.1 kg | Four seal faces with Ra 0.4 µm: the floor of the O-ring groove in the top rim; the flat window face from 102.3 to 130 mm; the flat port face from 41 to 60 mm; the lower face of the floor from 48.4 to 62 mm. The tool marks must follow each seal as circles around its axis, and must not cross it |
-| `c2_lid` | Lid | Aluminium 6061 | 220 × 13 | 1.17 kg | Lower face from 180 to 205 mm: Ra 0.4 µm, turned |
+| `c2_lid` | Lid | Aluminium 6061 | 220 × 13 (disc of 10 mm and boss of 3 mm) | 1.17 kg | Lower face from 180 to 205 mm: Ra 0.4 µm, turned |
 | `c3_shield_tube` | Shield tube | Aluminium 6061 | 68 × 70 | 0.07 kg | Bore 43 mm, wall 1.5 mm |
 | `c4_shield_cap` | Shield cap, 3 pieces or more | Aluminium 6061 | 60 × 33.6 | 0.03 kg | Inside of the chimney: rough finish (glass beads) so that the film holds |
 | `c5_base_ring` | Base ring | PETG, printed; or aluminium 6061 | 200 × 140 | 0.92 kg in PETG | Not in the vacuum |
@@ -194,22 +194,22 @@ Each line compares the two designs from the data only.
 | Opening of the high-voltage cover in normal service | At each target change: cover off, cathode body out | Never. The target comes out from the top |
 | Glass | Window of 41 mm, 134 N | Window of 88 mm, 616 N. Tempered glass of 9.5 mm with a stress factor of 20 or more |
 | Guard in front of the glass | Polycarbonate disc of 70 mm | Polycarbonate plate of 140 × 144 mm |
-| Pressure that lifts the lid | 0.46 kPa | 0.46 kPa |
+| Pressure that lifts the lid | 0.61 kPa | 0.46 kPa |
 | Stored energy of the vacuum | 3 litres: 0.3 kJ | 3.7 litres: 0.37 kJ |
 | Chamber wall | Catalogue part from stainless steel, made and tested for vacuum | Custom part from aluminium. Its leak rate is not known before a test |
 | Seals on the chamber, without the cathode | Five: base, lid, two reducers, window | Three: lid, window, port |
 | Seals that open at a target change | Lid and the O-ring of the cathode body | Lid only |
 | Metal on the window | No chimney and no disc. Not calculated | Chimney and glass disc |
 | View | 41 mm | 88 mm |
-| Mass of the lid with the holder | 0.45 kg | 1.39 kg |
+| Mass of the lid with knob, rods and holder | 0.59 kg | 1.39 kg |
 | Size | 297 × 547 × 454 mm | 287 × 454 × 398 mm |
-| Chamber parts | About CAN$3,100, all from stock | Bought parts about CAN$900. Body and lid: not quoted |
+| Chamber parts | About CAN$3,100, all from stock | Bought parts about CAN$930. Body and lid: not quoted |
 | Time to get the parts | Days | The machine shop and its transport decide |
 | Port for a turbo pump later | ISO100: about 50 L/s at the chamber | KF40: about 38 L/s at the chamber |
 
 Result:
 
-- **Safety.** The two designs have the same electrical concept and the same pressure relief. Design C has more glass. Design A opens the high-voltage cover about ten times in 1000 runs, and a rule for the operator (remove the cable) is then the measure. Design C removes this work. Neither design is clearly safer than the other from these data; the remaining risks are of different kinds.
+- **Safety.** The two designs have the same electrical concept and the same kind of pressure relief; the lid of design C lifts at a lower pressure. Design C has more glass. Design A opens the high-voltage cover about ten times in 1000 runs, and a rule for the operator (remove the cable) is then the measure. Design C removes this work. Neither design is clearly safer than the other from these data; the remaining risks are of different kinds.
 - **Long life.** Design C is better: service from the top, wear parts that are small and cheap, fewer seals, no cathode seal that opens.
 - **Build risk.** Design A is better: its chamber is a catalogue part. Design C depends on one custom part and on its seal faces.
 - **Cost and time.** Not decided before the quote for the body.
@@ -226,3 +226,6 @@ Result:
 | 6 | Film on the glass disc for each run | Decides how often the disc is changed |
 | 7 | Thickness at which the film in the chimney comes off | Decides the interval of the cap |
 | 8 | The CAD check does not model the groove in which a claw clamp holds the window flange | The check of the window path is valid only with the claws removed, which is the real sequence |
+| 9 | Thermal resistance of the contact between the rim of the cathode cover and the floor of the body | Not known. The three cover screws close this contact, and the heat numbers use it. With a bad contact, the cathode alone takes the heat: 37 K rise in one run ([numbers-c.md](numbers-c.md)). Test 7 of [02-safety.md](02-safety.md), section 8, measures the cover temperature |
+| 10 | Shutter in front of the chip | Design C has none, as design A. The first metal of each run goes on the chip ([06-open-items.md](06-open-items.md), section 3) |
+| 11 | Ultraviolet light through the window of 88 mm | No source was read for the light that the window glass and the polycarbonate plate let through ([02-safety.md](02-safety.md), section 9) |

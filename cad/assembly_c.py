@@ -78,7 +78,7 @@ def gaps():
     hv = C.body() + C.clamp_ring() + C.rod()
     return [(name, hv.distance_to(solid)) for name, solid in (
         ("shield tube", K.shield_tube()), ("shield cap", K.shield_cap()), ("body (floor)", K.body()),
-        ("cathode cover", C.cover()), ("cover spacers", C.spacers()))]
+        ("cathode cover", C.cover()), ("earth screws", C.earth_screws()))]
 
 
 def path(items, moving, step, count, skip=(), start=0):
