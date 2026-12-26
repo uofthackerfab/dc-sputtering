@@ -8,7 +8,7 @@ from pathlib import Path
 from build123d import export_step, export_stl
 
 from . import assembly as A
-from .parts import base, base_b, cathode as C, substrate
+from .parts import base, base_b, cathode as C, chamber_c as K, substrate
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -29,7 +29,17 @@ PARTS = {
     "13_mask_frame": (substrate.frame, A.EARTH, "aluminium 6061"),
     "14_leg": (lambda: base.legs().solids()[0], A.STEEL, "aluminium 6061"),
     "b1_base_plate_design_b": (base_b.plate, A.METAL, "aluminium 6061"),
+    "c1_body": (K.body, A.METAL, "aluminium 6061-T6, wrought bar"),
+    "c2_lid": (K.lid, A.METAL, "aluminium 6061"),
+    "c3_shield_tube": (K.shield_tube, A.EARTH, "aluminium 6061"),
+    "c4_shield_cap": (K.shield_cap, A.EARTH, "aluminium 6061"),
+    "c5_base_ring": (K.base_ring, "#2b2f36", "PETG, printed; or aluminium 6061"),
+    "c6_guard": (K.guard, A.GLASS, "polycarbonate, 5.6 mm sheet"),
+    "c7_target_key": (K.target_key, "#2b2f36", "PETG, printed, with two steel pins of 2 mm"),
 }
+
+
+DENSITY = {"alu": 2.70, "ste": 7.85, "PEE": 1.30, "PTF": 2.20, "PET": 1.27, "pol": 1.20}     # g/cm3
 
 
 def main():
@@ -41,7 +51,7 @@ def main():
         ok = part.is_valid and len(part.solids()) == 1
         export_step(part, str(ROOT / "step" / f"{name}.step"))
         export_stl(part, str(ROOT / "stl" / f"{name}.stl"), tolerance=0.02, angular_tolerance=0.2)
-        print(f"{'OK  ' if ok else 'FAIL'} {name:24s} {b.X:6.1f} x {b.Y:6.1f} x {b.Z:6.1f} mm  {part.volume/1000:7.1f} cm3  {material}")
+        print(f"{'OK  ' if ok else 'FAIL'} {name:24s} {b.X:6.1f} x {b.Y:6.1f} x {b.Z:6.1f} mm  {part.volume/1000:7.1f} cm3  {part.volume/1e6*DENSITY[material[:3]]:6.2f} kg  {material}")
 
 
 if __name__ == "__main__":

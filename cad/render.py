@@ -1,7 +1,8 @@
-"""Pictures of design A and of the custom parts. All views are isometric: 45 degrees to the side,
+"""Pictures of the three designs and of the custom parts. All views are isometric: 45 degrees to the side,
 35.3 degrees above the horizon. No labels in the pictures.
 
 Run from the repository root:  uv run --with pyvista python -m cad.render
+One design only, for example design C and its parts:  uv run --with pyvista python -m cad.render c cparts
 """
 import tempfile
 from pathlib import Path
@@ -78,26 +79,45 @@ CORNERS = (("front_left", (-1, -1)), ("front_right", (1, -1)), ("rear_left", (-1
 
 
 def main():
-    from . import assembly_b
+    """With no argument: all pictures. With arguments, only these groups: a, b, c, parts, cparts."""
+    import sys
+
+    from . import assembly_b, assembly_c
     from .build import PARTS
+    from .parts import chamber_c as K
+    from .shapes import cyl
 
-    items = A.parts()
-    whole = [(colour, mesh(s)) for _, colour, s in items]
-    for tag, side in CORNERS:
-        picture(whole, f"design_a_{tag}", side)
-    picture(half(items), "design_a_cut", (1, -1))                       # the half behind the plane x = 0
+    which = sys.argv[1:] or ["a", "b", "c", "parts"]
 
-    cathode = [("base plate", A.METAL, A.base.base_plate())] + A.cathode_parts()
-    picture(half(cathode, (-70, 0, -70, 70, -400, 400)), "cathode_cut", (1, -1), size=(1500, 1500))
+    if "a" in which:
+        items = A.parts()
+        whole = [(colour, mesh(s)) for _, colour, s in items]
+        for tag, side in CORNERS:
+            picture(whole, f"design_a_{tag}", side)
+        picture(half(items), "design_a_cut", (1, -1))                   # the half behind the plane x = 0
+        cathode = [("base plate", A.METAL, A.base.base_plate())] + A.cathode_parts()
+        picture(half(cathode, (-70, 0, -70, 70, -400, 400)), "cathode_cut", (1, -1), size=(1500, 1500))
 
-    items_b = assembly_b.parts()
-    whole_b = [(colour, mesh(s)) for _, colour, s in items_b]
-    for tag, side in CORNERS:
-        picture(whole_b, f"design_b_{tag}", side)
-    picture(half(items_b), "design_b_cut", (1, -1))
+    if "b" in which:
+        items_b = assembly_b.parts()
+        whole_b = [(colour, mesh(s)) for _, colour, s in items_b]
+        for tag, side in CORNERS:
+            picture(whole_b, f"design_b_{tag}", side)
+        picture(half(items_b), "design_b_cut", (1, -1))
+
+    if "c" in which:
+        items_c = assembly_c.parts()
+        whole_c = [(colour, mesh(s)) for _, colour, s in items_c]
+        for tag, side in CORNERS:
+            picture(whole_c, f"design_c_{tag}", side)
+        picture(half(items_c), "design_c_cut", (1, -1))
+        floor = K.body() & cyl("z", 146.0, K.Z_BOTTOM, 0)               # the floor only, so the cathode is in view
+        cathode_c = [("floor", A.METAL, floor)] + assembly_c.cathode_parts()
+        picture(half(cathode_c, (-80, 0, -80, 80, -400, 400)), "cathode_c_cut", (1, -1), size=(1500, 1500))
 
     for name, (builder, colour, _) in PARTS.items():
-        picture([(colour, mesh(builder()))], f"part_{name}", (1, -1), size=(1000, 800))
+        if "parts" in which or ("cparts" in which and name.startswith("c")):
+            picture([(colour, mesh(builder()))], f"part_{name}", (1, -1), size=(1000, 800))
 
 
 if __name__ == "__main__":

@@ -14,14 +14,17 @@ the limits:
 import magpylib as magpy
 import numpy as np
 
+from cad import params as P
+
 # Magnet set [mm]. Remanence in mT. See docs/05-parts.md for the parts.
 BR = 1310.0                     # N42SH, typical remanence [S-MAGNET]
-CENTRE_D, CENTRE_H = 9.525, 6.35        # two 3/8 x 1/8 inch discs, one on the other
-OUTER_D, OUTER_H = 6.35, 6.35           # 1/4 x 1/4 inch cylinders
-OUTER_N, OUTER_R = 6, 9.4               # number, and radius of the circle of their centres
-WALL = 2.5                      # aluminium wall between the magnets and the target
-TARGET_T = 3.175                # 1/8 inch target
-GAP = 0.2                       # play between the magnets and the wall
+# The dimensions have one place only: cad/params.py.
+CENTRE_D, CENTRE_H = P.CENTRE_D, P.CENTRE_H     # two 3/8 x 1/8 inch discs, one on the other
+OUTER_D, OUTER_H = P.OUTER_D, P.OUTER_H         # 1/4 x 1/4 inch cylinders
+OUTER_N, OUTER_R = P.OUTER_N, P.OUTER_R         # number, and radius of the circle of their centres
+WALL = P.WALL                   # aluminium wall between the magnets and the target
+TARGET_T = P.TARGET_T           # 1/8 inch target
+GAP = P.MAGNET_PLAY             # play between the magnets and the wall
 
 
 def magnets(mirror):

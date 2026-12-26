@@ -61,13 +61,13 @@ To start the plasma, a higher pressure helps: 20 to 200 mTorr [S-STRIKE]. After 
 
 Without a shield, the plasma covers all metal that is at the target voltage: the target, its clamp and its support. These parts would sputter also, and their metal would go into the film.
 
-An earthed metal tube around these parts, with a gap of 0.75 to 2 mm, prevents this [S-DARK]. No plasma can burn in a gap that is smaller than the sheath and far below the Paschen minimum. The shield has an opening only above the target.
+An earthed metal tube around these parts, with a gap of 0.75 to 2 mm, prevents this [S-DARK]. The gap of this design is 1.5 mm. That is about the thickness of the sheath (1.1 mm). At 30 mTorr its product of pressure and distance is 0.0045 Torr·cm, about 140 times below the Paschen minimum of 0.64 Torr·cm. No plasma can start in such a gap. The shield has an opening only above the target.
 
 ## 7. Deposition rate
 
 The rate follows from three numbers:
 
-1. Ions for each second = current ÷ charge of one electron. 30 mA is 1.9e17 ions/s.
+1. Ions for each second = ion current ÷ charge of one electron. Electrons that leave the target carry 7 % of the current [S-GAMMA], so 30 mA is 1.75e17 ions/s.
 2. **Sputter yield** = atoms out for each ion in. At 500 eV: aluminium 0.99, copper 1.75, titanium 0.58, chromium 1.13, gold 2.0 [S-YIELD].
 3. Geometry: the atoms leave the erosion ring in all directions, mostly straight up.
 

@@ -39,6 +39,8 @@ This file is made by `uv run python -m calc.physics`. Do not edit it by hand.
 | Limit of the minimal-risk class for DC above 100 V | 40 mA |  |
 | Largest current of the chosen supply | 30 mA |  |
 | Largest output capacitance for 0.25 J at 1000 V | 500 nF |  |
+| Largest output capacitance for 0.25 J at 1250 V | 320 nF | the largest voltage of the supply counts |
+| Largest output capacitance for 0.25 J at 2000 V | 125 nF | the largest voltage of the supply counts |
 | Energy in 2.5 m of coaxial cable (100 pF/m) at 1000 V | 125 µJ |  |
 | Largest discharge power at 400 V | 12 W |  |
 | Largest discharge power at 600 V | 18 W |  |

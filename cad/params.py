@@ -120,3 +120,71 @@ FRAME_D = 64.0              # mask frame
 FRAME_T = 2.0
 FRAME_WINDOW = 30.0         # the film covers this square
 POCKET = 0.60               # depth of the chip pocket in the frame
+
+# =====================================================================================
+# Design C: one aluminium body with a flat window face. See docs/07-design-c.md.
+# Same coordinates as design A. The window looks to the front (-y), the pump port to the rear (+y).
+# =====================================================================================
+M6_CLEAR, M6_TAP = 6.6, 5.0
+
+# --- Body ---
+C_OD = 220.0                # [D] outside diameter
+C_H = 220.0                 # [D] height: the same as the diameter
+C_BORE = 150.0              # [D] a hand goes in; the chip holder (92) has 29 mm of room around it
+C_TOP = C_H - PLATE_T       # 207.0: z of the top rim. The floor is PLATE_T thick, so the cathode fits with no change
+LID_ORING = (190.09, 3.53)  # [V] AS568-264: 7.484 x 0.139 inch
+C_RIM_RELIEF = 0.5          # [D] the rim inside the O-ring is lower: no closed gap between the lid and the rim
+
+# --- Window: Ideal Vacuum HALO ISO-100, part P1011601 ---
+HALO_VIEW = 88.0            # [V] viewing diameter 3.4 inch (maker drawing ISO-01-330)
+HALO_T = 26.0               # [V] total thickness 1.0 inch (same drawing)
+HALO_GLASS_T = 9.525        # [V] 3/8 inch tempered glass (maker manual, table 1)
+HALO_TRIM_D = 113.0         # [E] trim ring, scaled from the drawing; the drawing says "do not scale"
+C_WINDOW_Z = 105.0          # [D] window axis: between the target (78) and the chip (138)
+C_POCKET_Y = 83.0           # [D] distance from the chamber axis to the flat face that carries the window
+C_POCKET_H = 144.0          # [D] height of the pocket: room for the flange (130) and four claws at 45 degrees
+C_WINDOW_BORE = HALO_VIEW   # [D] hole through the wall: the same as the view
+RING_LIP = 1.9              # [E] the lip of the centering ring stands out this far on each side; measure the ring
+DISC_D, DISC_T = 100.0, 2.0 # [D] glass disc that takes the metal in place of the window
+C_RECESS = RING_LIP + DISC_T + 0.2      # 4.1: the disc lies below the lip of the centering ring
+CLAW_ANGLE = 45.0           # [D] four claws at 45, 135, 225 and 315 degrees: they fit inside the pocket
+GUARD_W, GUARD_H, GUARD_T = 140.0, 144.0, 5.6      # [D] polycarbonate plate; 5.6 mm is a stock thickness
+GUARD_X, GUARD_Z = 62.0, 66.0           # [D] four M4 standoffs at (+-62, +-66) from the window axis
+STANDOFF = 35.0             # [E] stock length: 3.9 (ring) + 26 (window) + 5 (air)
+STANDOFF_D = 7.0
+
+# --- Pump port: KF40 with a bulkhead clamp ---
+C_PORT_Z = 45.0             # [D] below the target, so the target cannot see into the port
+C_PORT_FLAT_Y = 101.5       # [D] flat face for the clamp, 8.5 mm deep
+C_PORT_FLAT_D = 85.0        # [E] larger than the bulkhead clamp; measure the clamp
+KF40_PORT = 41.0            # [V] KF40 bore
+KF40_BULKHEAD_PCD = 62.0    # [V] six M5 screws
+
+# --- Lid ---
+C_LID_T = 10.0              # [D]
+C_LID_BOSS_D = 149.0        # [D] a boss on the lid goes 3 mm into the bore: the lid centres itself
+C_LID_BOSS = 3.0
+
+# --- Shield in two parts: a tube that stays, and a cap that comes off for a target change ---
+C_TUBE_TOP = 70.0           # [D] top of the tube: 10 mm of the clamp ring are free when the cap is off
+C_FLANGE_D = 60.0           # [D] flange of the tube and of the cap
+C_TUBE_FLANGE_T = 4.0
+C_CAP_FLANGE_T = 5.0
+C_CAP_PCD = 53.0            # [D] three M3 screws hold the cap
+C_SPIGOT = 2.0              # the tube stands 2 mm above its flange and centres the cap
+CHIMNEY_ID = 32.0           # [C] calc/design_c.py
+CHIMNEY_WALL = 1.5
+CHIMNEY_H = 24.0            # [C] top of the chimney above the surface of a new target
+
+# --- Base ring: printed (PETG) or machined (aluminium) ---
+C_BASE_H = 140.0            # [E] room for the SHV plug and the bend of its cable; check with the real plug
+C_BASE_D = 200.0            # [D] smaller than the body, so the body stays the main shape
+C_BASE_WALL = 8.0
+C_BASE_FLANGE_T = 10.0
+C_BASE_OPEN_D = 130.0       # [D] the cathode cover (114) goes through
+C_BASE_PCD = 160.0          # [D] four M6 screws into the body
+C_DOOR_W, C_DOOR_H = 100.0, 110.0       # [D] opening at the rear for the SHV cable and a hand
+
+# --- Tool for the clamp ring ---
+KEY_PIN_X = 15.5            # the two holes in the clamp ring are at +-15.5 mm
+KEY_L = 215.0               # [D] the handle stays above the rim

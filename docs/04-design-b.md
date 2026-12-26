@@ -16,7 +16,7 @@ Cut through the middle:
 | Part | Design B |
 |---|---|
 | Chamber | Pyrex bell jar, 260 mm outside diameter × 305 mm, with an L-shaped gasket on its rim |
-| Guard | A cage around the jar. The vendor of the jar writes that a guard "must be purchased and used with all Pyrex bell jars" [S-JAR] |
+| Guard | A cage around the jar. The vendor of the jar writes that its jars "must be used with a guard" [S-JAR] |
 | Base plate | Aluminium disc, 340 × 16 mm. A pocket in its lower face makes it 13 mm thick at the cathode, so all cathode parts fit without a change |
 | Ports | Two KF40 ports through the base plate, held by bulkhead clamps (six M5 screws on a 62 mm circle [S-BULKHEAD]): one for the pump, one for the gauge, the vacuum switch and the gas |
 | Chip holder | On three threaded rods that stand on the base plate |
@@ -51,7 +51,7 @@ Each line compares the two designs from the data only.
 
 Design A is the safer design, and it is not more expensive. The bell jar has two real advantages: the view and the room inside. Neither is necessary for chips of 32 mm.
 
-The glass is the largest hazard that design B adds, and a guard is the only measure against it. A guard is a measure of the second kind (a barrier), not of the first kind (no hazard). Thus design A is the design to build.
+The glass is the largest hazard that design B adds, and a guard is the only measure against it. A guard is a measure of the second kind (a barrier), not of the first kind (no hazard). Thus design A is the better design of these two. Design C ([07-design-c.md](07-design-c.md)) came later; its page compares it with design A.
 
 Design B stays in the repository for two reasons: it shows that the cathode is one module that fits both chambers, and it is a starting point if a later machine needs more room.
 

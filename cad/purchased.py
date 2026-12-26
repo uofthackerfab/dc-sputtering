@@ -110,3 +110,36 @@ def kf40_stub(length=40.0):
     """KF40 half nipple below a plate. z = 0 is the plate face; the flange is at +z."""
     part = cyl("z", 75.0, 0, 8.0) + cyl("z", KF40_TUBE, 8.0, length - 5) + cyl("z", KF40_OD, length - 5, length)
     return part - cyl("z", KF40_BORE, 0, length)
+
+
+# --- Design C ---
+
+def halo_flange():
+    """HALO ISO-100 window, stainless ISO-K flange [V outside size; E inside]. z = 0 is the sealing face."""
+    return tube("z", P.ISO100_OD, 92.0, 0, P.ISO100_T) - cyl("z", P.RECESS_D, 0, P.RECESS)
+
+
+def halo_trim():
+    """Aluminium trim ring that holds the glass [E]."""
+    part = tube("z", P.HALO_TRIM_D, P.HALO_VIEW, P.ISO100_T, P.HALO_T)
+    return part - cyl("z", 100.6, P.ISO100_T, P.ISO100_T + P.HALO_GLASS_T + 0.2)
+
+
+def halo_glass():
+    """Tempered glass pane, 3/8 inch [V thickness; E diameter]."""
+    return cyl("z", 100.0, P.ISO100_T, P.ISO100_T + P.HALO_GLASS_T)
+
+
+def glass_disc():
+    """Glass disc that takes the metal in place of the window. z = 0 is the face on the ledge; the disc is at +z."""
+    return cyl("z", P.DISC_D, 0, P.DISC_T)
+
+
+def bulkhead_clamp():
+    """KF40 bulkhead clamp [E]. z = 0 is the flat face of the chamber; the clamp is at +z."""
+    return tube("z", 78.0, KF40_OD + 0.6, 0, 4.0) + tube("z", 78.0, KF40_TUBE + 1.5, 4.0, 10.0)
+
+
+def standoff(length=P.STANDOFF):
+    """M4 standoff with the head of its screw [E]. z = 0 is the face of the chamber."""
+    return cyl("z", P.STANDOFF_D, 0, length) + cyl("z", 7.0, length + P.GUARD_T, length + P.GUARD_T + 2.5)

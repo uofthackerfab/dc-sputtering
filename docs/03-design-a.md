@@ -1,4 +1,6 @@
-# Design A: steel chamber (recommended)
+# Design A: steel chamber from catalogue parts
+
+Design A is the design with the lowest build risk: its chamber is a catalogue part. Design C ([07-design-c.md](07-design-c.md)) came later and is the design that the project develops now; section 12 of its page compares the two.
 
 Design A has no large glass part. The chamber is a catalogue part from stainless steel. Four of its dimensions are estimates that must be measured before the custom parts are ordered ([open items](06-open-items.md)).
 
@@ -127,17 +129,17 @@ The STEP files are in `step/`. `uv run python -m cad.build` makes them again.
 
 | File | Part | Material | Size (mm) | Notes for the machine shop |
 |---|---|---|---|---|
-| `01_cathode_body` | Body | Aluminium 6061 | 74 × 108 | Thread M36 × 1.5 outside, M33 × 1.5 inside. O-ring groove and target seat: Ra 0.8 µm. |
+| `01_cathode_body` | Body | Aluminium 6061 | 74 × 108 | Thread M36 × 1.5 outside, M33 × 1.5 inside. O-ring groove and target seat: Ra 0.4 µm. |
 | `02_clamp_ring` | Clamp ring | Aluminium 6061 | 40 × 10 | Thread M36 × 1.5. Make it with the body. |
 | `03_magnet_rod` | Magnet rod | Aluminium 6061 | 33 × 91 | Thread M33 × 1.5 on the foot. |
 | `04_magnet_carrier` | Magnet carrier | Aluminium 6061 | 27 × 6.3 | Seven holes for the magnets. |
 | `05_magnet_yoke` | Yoke | Mild steel | 27 × 3 | Must be magnetic. Nickel plate or oil against rust. |
 | `06_ground_shield` | Ground shield | Aluminium 6061 | 68 × 83 | Bore 43 mm, wall 1.5 mm. |
-| `07_insulator` | Insulator | PEEK, natural | 108 × 23 | O-ring groove and both seal faces: Ra 0.8 µm. Six M4 threads. |
+| `07_insulator` | Insulator | PEEK, natural | 108 × 23 | O-ring groove and both seal faces: Ra 0.4 µm. Six M4 threads. |
 | `08_cathode_cover` | Cover | Aluminium 6061 | 114 × 28 | Thread for the SHV jack: see open items. |
 | `09_contact_shroud` | Shroud | PTFE | 14 × 10.7 | A cut piece of tube. |
-| `10_base_plate` | Base plate | Aluminium 6061 | 240 × 240 × 16 | Recess 102.3 × 3 mm and the seal face around it: Ra 0.8 µm, no scratches across the seal. Eight M8 threads on 145 mm. |
-| `11_lid` | Lid | Aluminium 6061 | 130 × 12 | Seal face: Ra 0.8 µm. |
+| `10_base_plate` | Base plate | Aluminium 6061 | 240 × 240 × 16 | Recess 102.3 × 3 mm and the seal face around it: Ra 0.4 µm, no scratches across the seal. Eight M8 threads on 145 mm. |
+| `11_lid` | Lid | Aluminium 6061 | 130 × 12 | Seal face: Ra 0.4 µm. |
 | `12_chip_holder` | Chip holder | Aluminium 6061 | 92 × 5 | |
 | `13_mask_frame` | Mask frame | Aluminium 6061 | 64 × 2 | Pocket 32.4 × 32.4 × 0.6 mm. |
 | `14_leg` | Leg, 4 pieces | Aluminium 6061 | 25 × 180 | M8 thread in each end (not in the model). |
@@ -151,5 +153,7 @@ Pictures of each part are in `docs/img/part_*.png`.
 | ![](img/part_07_insulator.png) | ![](img/part_08_cathode_cover.png) | ![](img/part_09_contact_shroud.png) |
 | ![](img/part_10_base_plate.png) | ![](img/part_11_lid.png) | ![](img/part_12_chip_holder.png) |
 | ![](img/part_13_mask_frame.png) | ![](img/part_14_leg.png) | |
+
+Seal faces: the maker of the O-rings gives a finish of 16 microinch for vacuum, which is Ra 0.4 µm [S-ORING]. JLCCNC writes that its finish "can reach Ra 0.8" [S-JLC]. Thus the order must ask for Ra 0.4 µm on each seal face, with tool marks that follow the seal and do not cross it. If the shop cannot do this, the seal faces must be polished by hand after delivery.
 
 Threads are not in the models. Each order needs a 2D drawing with the threads, the seal faces and the tolerances. These drawings are not made yet.

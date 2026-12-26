@@ -8,6 +8,8 @@ Each constant has its source in docs/sources.md. SI units inside; the report use
 from math import exp, log, pi, sqrt
 from pathlib import Path
 
+from cad import params as P    # the dimensions have one place only: cad/params.py
+
 ROOT = Path(__file__).resolve().parent.parent
 
 # --- Physical constants ---
@@ -46,10 +48,10 @@ I_MAX = 0.030               # A: the largest current of the chosen supply
 E_MAX = 0.25                # J: stored energy limit above 400 V [S-SLAC]
 V_RUN = 400.0               # V: assumed discharge voltage [E]
 V_SUPPLY = 1000.0           # V: maximum of the supply
-TARGET_D = 0.0254           # m: 1 inch target
+TARGET_D = P.TARGET_D / 1000    # m: 1 inch target
 TRACK_R = 0.0056            # m: radius of the erosion ring [C] calc/magnets.py
-THROW = 0.060               # m: target to chip
-CHIP = 0.032                # m: chip side
+THROW = P.THROW / 1000      # m: target to chip
+CHIP = P.CHIP / 1000        # m: chip side
 
 
 def mean_free_path(p_torr, t=T_ROOM):
@@ -174,7 +176,9 @@ def report():
     add("**Electrical limits**", "", "")
     add("Limit of the minimal-risk class for DC above 100 V", f"{I_LIMIT*1000:.0f} mA")
     add("Largest current of the chosen supply", ma)
-    add("Largest output capacitance for 0.25 J at 1000 V", f"{2*E_MAX/V_SUPPLY**2*1e9:.0f} nF")
+    for volts in (V_SUPPLY, 1250.0, 2000.0):
+        add(f"Largest output capacitance for 0.25 J at {volts:.0f} V", f"{2*E_MAX/volts**2*1e9:.0f} nF",
+            "" if volts == V_SUPPLY else "the largest voltage of the supply counts")
     add("Energy in 2.5 m of coaxial cable (100 pF/m) at 1000 V", f"{0.5*250e-12*V_SUPPLY**2*1e6:.0f} µJ")
     add(f"Largest discharge power at {V_RUN:.0f} V", f"{I_MAX*V_RUN:.0f} W")
     add("Largest discharge power at 600 V", f"{I_MAX*600:.0f} W")

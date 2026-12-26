@@ -10,9 +10,9 @@ The measures have this order: first remove the hazard by design, then add a guar
 
 1. **The high-voltage supply cannot give a dangerous current.** Its largest current is 30 mA or less, and its stored energy is less than 0.25 J. This is true if all other measures fail.
 2. **No high-voltage part can be touched.** The high voltage is only in the supply, in a coaxial cable with an earthed screen, in an earthed metal cover and in the earthed metal chamber.
-3. **The high voltage is possible only in a vacuum.** A vacuum switch opens the enable circuit of the supply when the chamber contains air. The atmosphere holds the lid with 960 N during a run, so no person can open the chamber while the high voltage is on.
+3. **The high voltage is possible only in a vacuum.** A vacuum switch opens the enable circuit of the supply when the chamber contains air. The atmosphere holds the lid with 960 N (design A) or 2,980 N (design C) during a run, so no person can open the chamber while the high voltage is on.
 4. **The chamber cannot have a pressure above the atmosphere.** The lid has no clamps. It lifts at 0.5 kPa above the atmosphere.
-5. **There is no large glass part.** The chamber is steel. The only glass is a rated window of 40 mm behind a polycarbonate disc.
+5. **There is no large glass part.** The chamber is metal. The only glass that holds the vacuum is one rated window behind a polycarbonate guard: 40 mm in design A, 88 mm in design C (section 10).
 6. **All mains-voltage equipment is bought and certified.** The custom parts have no mains wiring.
 
 ## 2. Hazards and measures
@@ -54,7 +54,7 @@ The supply is a bought, certified instrument. It must have:
 
 1. Negative output, 0 to 1 kV (1.25 kV at most).
 2. A current limit of 30 mA or less that the user cannot increase above 40 mA. The limit must hold in a short circuit and in an arc.
-3. Output capacitance below 0.5 µF (0.25 J at 1 kV), with the cable included. The maker must give this number.
+3. Stored energy below 0.25 J at the largest voltage that the supply can give, with the cable included. The largest voltage counts, not the voltage that the operator sets. The output capacitance must thus be below 0.5 µF for a 1 kV supply, below 0.32 µF for a 1.25 kV supply and below 0.125 µF for a 2 kV supply. The maker must give this number.
 4. An output connector with a screen: SHV. "SHV" means safe high voltage: the centre contact is deep in the connector.
 5. An interlock input that switches the output off when its two pins are **open**. A broken wire then gives a safe state.
 6. A certification mark that Ontario accepts (section 7).
@@ -116,7 +116,7 @@ flowchart LR
 
 ## 4. Vacuum and gas in detail
 
-- **Steel, not glass.** A vendor of glass bell jars writes: "a bell jar guard must be purchased and used with all Pyrex bell jars" [S-JAR]. Design A has no bell jar. Design B has one, with a guard, and is not the recommended design ([04-design-b.md](04-design-b.md)).
+- **Steel, not glass.** A vendor of glass bell jars writes that its jars "must be used with a guard" [S-JAR]. Design A has no bell jar. Design B has one, with a guard, and is not the recommended design ([04-design-b.md](04-design-b.md)).
 - **Window.** The KF40 window has a view diameter below 41 mm. The force on it is 134 N. The maker gives these rules: a scratched window can implode; no pressure above the atmosphere in a chamber with a window; cover the window with a thick polycarbonate disc [S-WINDOW].
 - **No pressure above the atmosphere.** Vacuum flanges of the KF and ISO types are made for pressures below the atmosphere [S-KF]. A vendor of vacuum parts writes: "The only safe answer is the internal absolute pressure cannot exceed the external absolute pressure" [S-PRESSURE]. Three things keep the pressure down:
   1. The lid lies on its seal by its weight only (0.45 kg). It lifts at 0.46 kPa above the atmosphere. This is the relief.
@@ -172,3 +172,38 @@ The design keeps the custom electrical part as small as possible: the supply, th
 - The values for the supply (output capacitance, behaviour in an arc) are from datasheets. They are not measured.
 - The distances in air are from the CAD model. No high-voltage test of the real parts is done yet.
 - The estimate for argon in the room assumes full mixing. Argon is heavier than air and can collect near the floor.
+
+## 10. Design C: what is different
+
+Design C ([07-design-c.md](07-design-c.md)) uses the same cathode, supply, enable circuit, gas line and rules. This section gives the differences only.
+
+| Subject | Design A | Design C | Effect on safety |
+|---|---|---|---|
+| Work on the cathode | The cover comes off and the cathode body comes out at each target change. Rule 7 of section 5 is then the measure | The target comes out from the top. The cover stays closed in normal service | Better: a rule for the operator is replaced by the design |
+| Window | 40 mm, 134 N | 88 mm, 616 N | More glass. Measures below |
+| Lid | 0.45 kg, lifts at 0.46 kPa, held with 960 N in a run | 1.39 kg, lifts at 0.46 kPa, held with 2,980 N in a run | Same relief pressure |
+| Earth of the lid | Wire that the operator connects | Braid that is never removed | Better: the operator cannot forget it |
+| Chamber | Catalogue part, steel | Custom part, aluminium, 11 kg | A leak is possible; a leak is not a hazard, because the vacuum switch then keeps the high voltage off |
+| Parts in the vacuum that can break | None | A glass disc of 2 mm behind the window. It has vacuum on both sides and carries no load | Small: a broken disc stays in the chamber |
+
+**Window of design C.** The window is a bought part with a rating for vacuum [S-HALO].
+
+- Its glass is tempered, 9.5 mm thick. The stress from the atmosphere is 2.6 to 3.4 MPa. Tempered glass has a compression of 69 MPa or more in its surface [S-TEMPER], so the factor is 20 or more. The value of 69 MPa is from a summary of a standard that was not read.
+- The maker writes: "NEVER subject a viewing window equipped chamber to positive internal pressure" [S-HALO]. The maker also asks for an inspection for scratches and for a temperature change below 10 °C for each minute.
+- A polycarbonate plate of 5.6 mm is 35 mm in front of the flat face. It covers the full window. It is open at its sides, so it is a guard against pieces that fly to the front, not a closed box.
+- The window is in a pocket of the body. Only its trim ring is outside the round outline, by 2.9 mm. A hard object that hits the tool from the side hits the aluminium first.
+
+**Pressure.** A report of an accident shows what the rule of the maker prevents: a chamber was filled with nitrogen from a cylinder with no person near it, "the chamber had over-pressurized and the view window shattered", and the researcher had cuts in the face [S-BERKELEY]. That system had no relief. This design has three measures (section 4): the lid with no clamps, the regulator at 0.3 bar, and the fixed orifice of about 1 litre per minute. Two rules are added for design C:
+
+1. The operator stays at the tool during the vent, until the lid is loose.
+2. The first test of each session after a long stop: lift the lid by hand at atmospheric pressure. An O-ring can stick to its faces after a long time in vacuum.
+
+A vent with room air through a small valve on a free KF16 port removes the gas cylinder as a pressure source during the vent. It brings water into the chamber. The design keeps the argon vent; the safety office can ask for the air vent.
+
+At the pressure that lifts the lid (0.46 kPa), the force on the glass to the outside is 2.8 N. The rule of the maker has no lower limit, so the maker must confirm in writing that this is acceptable. The window is not ordered before this answer ([08-requests.md](08-requests.md)).
+
+**Earth of design C.** The body is the earth point. An M6 stud at its rear left carries the green-yellow wire to the supply. The shield, the window flange, the claw clamps and the port parts touch the body through metal joints. The lid has a braid to a second M6 stud. The base ring can be printed plastic: it is not a part of the earthed enclosure. The cathode cover inside it is the enclosure, as in design A.
+
+**Mass.** The assembled chamber weighs about 13 kg without the pump line parts. It is lifted with two hands on the body.
+
+**Tests for design C, in addition to section 8.** A leak test of the body before the cathode is installed: all ports closed with blank flanges, pump to the base pressure, close the valve, read the pressure rise for 10 minutes.

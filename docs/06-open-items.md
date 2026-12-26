@@ -27,7 +27,7 @@ Then:
 
 | # | Item |
 |---|---|
-| 6 | Make the 2D drawings for the machine shops: threads, seal faces (Ra 0.8 µm), tolerances. The STEP files have no threads |
+| 6 | Make the 2D drawings for the machine shops: threads, seal faces (Ra 0.4 µm), tolerances. The STEP files have no threads |
 | 7 | Ask ProtoShop and PCBWay for a quote for the PEEK insulator. JLCCNC does not offer PEEK |
 | 8 | Read the price and the stock of the magnets K&J D62SH and D44SH. If one is not available: a samarium-cobalt ring of 25.4 × 15.88 × 6.35 mm (SuperMagnetMan R1060) with the same centre magnet gives 540 to 620 G on a ring of 6 mm radius in the same model; the carrier is then not necessary |
 | 9 | Design the contact in the cover with the real SHV jack: how the jack is fastened, how the spring pin is fastened on its centre pin, and the test that a test finger cannot touch it |
@@ -53,6 +53,47 @@ Then:
 | 5 | Temperature of the cathode and of the chip | Cathode: 14 K rise in continuous operation. Chip: not calculated |
 | 6 | Quality of aluminium films with a rotary pump only | Expected to be bad ([01-physics.md](01-physics.md), section 8) |
 
-## 5. Sources that could not be read
+## 5. Design C
+
+These items are for design C only ([07-design-c.md](07-design-c.md)). The items of sections 1 to 4 apply to design C also, except the dimensions of the cross.
+
+Before any order:
+
+| # | Item | Why |
+|---|---|---|
+| 1 | Send the question to the window maker ([08-requests.md](08-requests.md)) | The maker forbids all pressure above the atmosphere behind the window [S-HALO]. The lid lifts at 0.46 kPa |
+| 2 | Send the quote request for the body ([08-requests.md](08-requests.md)) | The price and the time decide between design A and design C |
+| 3 | Read the row for a cross-section of 0.139 inch in the face-seal chart of the O-ring handbook [S-ORING] | The groove of the lid seal (4.10 mm wide, 2.65 mm deep) is from memory of that chart, not from a new reading |
+| 4 | Find a vendor for the glass disc of 100 × 2 mm | No vendor page was read |
+
+Buy the window, the centering ring, one claw clamp and the bulkhead clamp first, and measure them before the body is ordered:
+
+| # | Measure on the bought part | Value in the model | What depends on it |
+|---|---|---|---|
+| 5 | Centering ring ISO100: outside and inside diameter of its lip, and how far the lip stands out | 102.0 mm, 98.8 mm [V], 1.9 mm [E] | Recess in the body: 102.3 mm wide, 4.1 mm deep (lip + disc of 2 mm + 0.2 mm) |
+| 6 | Window: flange diameter and thickness, bore of the flange, diameter of the trim ring | 130 × 12 mm, 113 mm (scaled from the drawing; the drawing says not to scale) | Depth of the pocket, position of the guard |
+| 7 | Single claw clamp: height, and the distance from its screw to the flange | Circle of 145 mm [V], shape [E] | Position of the four M8 threads |
+| 8 | Bulkhead clamp: one piece or two halves, outside diameter, height | 78 × 10 mm [E] | Diameter of the flat port face (85 mm). A clamp in one piece must go on the tee before the tee is installed |
+| 9 | SHV plug with its cable: height below the cathode cover | Base ring of 140 mm [E] | Height of the base ring |
+
+Not designed yet:
+
+| # | Item | Notes |
+|---|---|---|
+| 10 | 2D drawings of the body and the lid | Threads, the four seal faces, tolerances |
+| 11 | Shutter in front of the window | Only if the glass disc gets dark too fast. A steel flag that a magnet moves from the outside |
+| 12 | Cap with a sight slot | Only if the view of the plasma above the chimney is not sufficient |
+| 13 | Turbo pump on the KF40 port | About 38 L/s at the chamber with a pump of 66 L/s (estimate) |
+
+Only a test can answer:
+
+| # | Question | Estimate now |
+|---|---|---|
+| 14 | Leak rate of the custom body | Not known |
+| 15 | Does the plasma start and stay stable with the chimney? | Not known. Commercial sources have chimneys [S-CHIMNEY] |
+| 16 | Film on the glass disc for each run | 0 nm on straight paths; 13 nm of copper as the upper limit with gas collisions |
+| 17 | Film thickness at which the chimney loses flakes | Not known. The film grows by 0.9 µm of copper each run |
+
+## 6. Sources that could not be read
 
 See the end of [sources.md](sources.md).

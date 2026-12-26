@@ -100,7 +100,7 @@ The supply must meet the seven requirements of [02-safety.md](02-safety.md), sec
 | Candidate | Output | Interlock input | Certification | Price | Result |
 |---|---|---|---|---|---|
 | Matsusada EQ-1N30 | 0 to −1 kV, 30 mA | "EXTERNAL OUTPUT ON/OFF", open = off | not read | quote | **First choice, if the quote confirms the certification mark and the output capacitance** |
-| XP Power (Glassman) MK2N37.5L | 0 to 2 kV, 37.5 mA | "External interlock: Open = OFF, closed = ON" | EN/IEC 61010 | quote | Second choice. The voltage limit must be set to 1 kV |
+| XP Power (Glassman) MK2N37.5L | 0 to 2 kV, 37.5 mA | "External interlock: Open = OFF, closed = ON" | EN/IEC 61010 | quote | Second choice. Its largest voltage is 2 kV, which is above the limit of 1.25 kV in [02-safety.md](02-safety.md). It is possible only if the maker can lock the voltage limit at 1 kV, and if its output capacitance is below 0.125 µF |
 | Stanford Research PS310 | ±1.25 kV, 20 mA, limit 21 mA | none found | not read | US$2,650; sells direct to all countries | Good protection against arcs; the price is public. But it has no interlock input, so the enable circuit cannot stop it without custom mains wiring |
 | Keithley 2410 | ±1100 V, 21 mA | output enable input | not read | not read | Possible; also common on the used market |
 | Spellman UM1N30, XP HRL30, Advanced Energy 1AA24-N30 | 1 kV, 30 mA | — | component marks only | CA$1,155 to 1,690 | **Not for this machine.** These are modules that need a custom box and custom wiring |
@@ -154,3 +154,31 @@ The sum contains estimates for about CAN$3,500 of parts. It is a guide only.
 | Pyrex bell jar 10.25 × 12 inch with guard and L-gasket | KJL BJS10X12 | Can $2,936.00, contact for availability |
 | KF40 bulkhead clamp, 2 pieces | KJL QF40-150-BC | Can $62.16 |
 | Base plate (file b1) | JLCCNC: the plate is larger than its turning limit of 230 mm, so it is a milled part | quote |
+
+## 10. Design C, parts that are different
+
+Design C does not need lines 1, 4, 5 and 6 of section 2 (cross, double claw clamps, reducers, KF40 window), and it needs one centering ring in place of four. Lines 8 to 16 of section 2 and all of sections 3 to 7 stay, except the custom parts 06, 10, 11 and 14.
+
+The window price is from the maker page on 2026-12-26.
+
+| # | Part | Quantity | Vendor, part number | Price each | Notes |
+|---|---|---|---|---|---|
+| 1 | Window HALO ISO-100, tempered glass, view 88 mm | 1 | IV P1011601 | US$447.54, 23 in stock | Rated for vacuum only [S-HALO]. Do not order before the maker answers the question in [08-requests.md](08-requests.md) |
+| 2 | Spare glass for the window | 0 | IV P1011885 | US$52.08 (not checked) | Only if the window gets a scratch |
+| 3 | ISO100 centering ring, aluminium, with FKM O-ring | 1 | KJL QF100-AAVR | Can $62.24 | Line 2 of section 2 |
+| 4 | Single claw clamp, M8 | 4 | KJL QF-SSC-ALM | Can $8.40 | Line 3 of section 2. The window maker sells IV P108058 (US$14.09) |
+| 5 | KF40 bulkhead clamp | 1 | KJL QF40-150-BC | Can $62.16 | Six M5 screws on a 62 mm circle [S-BULKHEAD] |
+| 6 | O-ring AS568-264, FKM 75 | 1 (buy 5) | The O-Ring Store | about US$5 [E] | 190.09 × 3.53 mm [S-AS568]. Lid seal |
+| 7 | Glass disc, 100 × 2 mm, borosilicate | 1 (buy 10) | not found yet | CAN$10 [E] | Wear part. No vendor page was read |
+| 8 | Polycarbonate sheet, 5.6 mm, 12 × 12 inch | 1 | Plastic World LEX.220"-12x12 | CAD $12.00 | Line 7 of section 2. For the guard |
+| 9 | Standoff M4, 35 mm, stainless, with M4 × 12 screws | 4 | McM or any | CAN$20 [E] | For the guard |
+| 10 | Earth braid, 300 mm, with ring terminals M5 and M6 | 1 | DigiKey or any | CAN$15 [E] | Lid to body |
+| 11 | Screws: M3 × 8 (3), M5 × 16 (6), M6 × 20 with washers (4), M6 studs and nuts (2), stainless | 1 set | McM or any | CAN$20 [E] | |
+| 12 | Body, lid, shield tube, shield caps (files c1 to c4) | 1 set | JLCCNC or ProtoShop | quote | The body is 220 mm; the turning limit of JLCCNC is 230 mm [S-JLC] |
+| 13 | Base ring and target key (files c5, c7) | 1 each | printed | about 1.1 kg of PETG | Two steel pins of 2 × 10 mm for the key |
+
+| Group | Design A | Design C |
+|---|---|---|
+| Chamber parts from vendors (section 2, lines 1 to 7) | about CAN$3,100 | about CAN$900 (window converted at 1.4 [E]) |
+| Other vacuum parts (section 2, lines 8 to 16) | about CAN$2,000 [E] | the same |
+| Custom parts | not quoted; estimate CAN$800 to 1,500 | not quoted. The body is one part of 11 kg from a bar of about 25 kg; no estimate is given |

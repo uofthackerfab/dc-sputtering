@@ -2,7 +2,7 @@
 
 Each line gives the tag that the other pages use, the statement, and where it comes from. Text in quotation marks is copied from the source. Research passes read the pages and saved their text; the quotes were checked against that text.
 
-No design of a university or of another Hacker Fab group was used. University lecture notes are used for physics only.
+No design of a university or of another Hacker Fab group was used. University lecture notes are used for physics only. One accident report of a university safety office is used as evidence for the pressure rule.
 
 Rules for the reader:
 
@@ -51,8 +51,11 @@ Rules for the reader:
 | S-PRESSURE | "Positive pressures are inherently dangerous and failure comes without warning. … The only safe answer is the internal absolute pressure cannot exceed the external absolute pressure." | Kurt J. Lesker, technical notes on viewports, https://www.lesker.com/newweb/feedthroughs/feedthroughs_technicalnotes_optical.cfm?pgid=0 |
 | S-WINDOW | "Never scratch the viewing area—a weakened viewport may implode"; "cover it externally with a thick Lexan disk"; "Any chamber equipped with a viewport must not be subject to a positive internal pressure." | Same Lesker page |
 | S-WINDOW-IV | Windows "can be susceptible to thermal shock if exposed to rapid temperature changes (>10° C /min)" | Ideal Vacuum, page of part P1011601 |
+| S-HALO | Window HALO ISO-100, P1011601. Drawing ISO-01-330: view diameter 3.4 inch (88 mm), total height 1.0 inch (26 mm). Manual, version 1.3.2: "NEVER subject a viewing window equipped chamber to positive internal pressure"; inspect for scratches; glass 3/8 inch, tempered; −20 to 150 °C; ISO-100: 4 clamps as the minimum, 8 as the best number; claw bolts 7 to 10 lb-ft, or until the centering ring touches the flanges | Ideal Vacuum, product page of P1011601 with its drawing and manual, read on 2026-12-26 |
+| S-BERKELEY | A chamber was vented with nitrogen from a cylinder with no person near it: "the chamber had over-pressurized and the view window shattered". The researcher had cuts in the face. The system had no pressure relief | University of California, Berkeley, Office of Environment, Health & Safety, lessons learned of 2019-10, https://ehs.berkeley.edu/vacuum-chamber-over-pressurization |
+| S-CHIMNEY | Commercial sputter sources: "Typical sputter targets have grounded shields / chimneys around them". Parts with deposits are cleaned with glass beads | Two messages of laboratory staff about commercial systems, labnetwork mailing list, 2026-08-11: https://mtl.mit.edu/pipermail/labnetwork/2026-August/007806.html ; https://mtl.mit.edu/pipermail/labnetwork/2026-August/007815.html |
 | S-KF | KF parts are "primarily designed for use at subatmospheric pressure" | MKS, https://www.mks.com/mam/celum/celum_assets/resources/isokf.pdf |
-| S-JAR | "a bell jar guard must be purchased and used with all Pyrex bell jars"; package BJS10X12, Can $2,936.00 | Kurt J. Lesker, https://www.lesker.com/newweb/chambers/pyrex-bell-jars.cfm |
+| S-JAR | A guard "should be purchased and used with all Pyrex bell jars"; the same page says that the jars "must be used with a guard"; package BJS10X12, Can $2,936.00 | Kurt J. Lesker, https://www.lesker.com/newweb/chambers/pyrex-bell-jars.cfm |
 | S-PYREX | Bell jars: "Rated 1-Atmosphere Vacuum. Do not use with heat or pressure applications" | Corning PYREX 6885 product page |
 | S-ISO | ISO100: tube 4 inch, flange 130 mm × 11.94 mm, clamps 4 minimal and 8 optimal; centering ring lip 102 mm outside, 98.8 mm inside, 3.9 mm thick. ISO100-F: 8 holes of 9 mm on 145 mm | Kurt J. Lesker, https://www.lesker.com/newweb/flanges/flanges_technicalnotes_iso_1.cfm |
 | | "Use single claw clamps on ISO-K to ISO-F (bolted) connections." | Ideal Vacuum, page of part P1011601 |
@@ -73,12 +76,14 @@ Rules for the reader:
 | S-PAD | t-Global TG-A6200: 6.2 W/m·K; "Dielectric Breakdown Voltage ≥10 kV/mm"; −50 to +180 °C | https://www.tglobalcorp.com/downloads-detail/tg-a6200-en/ |
 | S-MAGNET | N42SH: remanence 1310 mT, to 150 °C. N42: 1315 mT, to 80 °C | Arnold Magnetic Technologies catalogue, https://www.arnoldmagnetics.com/wp-content/uploads/2019/06/Arnold-Neo-Catalog.pdf |
 | S-ORING | Face seal glands, vacuum: cross-section .103 inch: depth .074–.080, width .120–.125 inch; finish "16 for vacuum and gases" (microinch) | Parker O-Ring Handbook ORD 5700, Design Chart 4-2, read from https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/10/Parker-O-ring-handbook.pdf |
+| S-AS568 | O-ring sizes: the numbers 201 to 264 have a cross-section of 0.139 inch and inside diameters to 7.484 inch; number 265 starts at 7.734 inch. Thus AS568-264 is 190.09 × 3.53 mm | eFunda, index of AS568 sizes, https://www.efunda.com/designstandards/oring/oring_as568.cfm |
+| S-TEMPER | Fully tempered glass: surface compression of 10,000 psi (69 MPa) or more; it breaks into small pieces (secondary: a search summary of ASTM C1048; the standard was not read) | Web search, 2026-12-26 |
 | S-TARGET | Targets of 1.00 inch × 0.125 inch in aluminium and copper, 99.99 % | https://www.lesker.com/newweb/deposition_materials/depositionmaterials_sputtertargets_1.cfm?pgid=al1 (and pgid=cu1) |
 | S-JLC | JLCCNC: aluminium 6061, steel, no PEEK; "General tolerances follow ISO 2768-m"; "Surface finish can reach Ra 0.8"; turning to "Ø230, length 300" | https://jlccnc.com/capabilities/cnc-machining-service ; https://jlccnc.com/cnc-machining-service/cnc-turning |
 | S-PROTO | ProtoShop: "professional CNC machining and custom parts prototyping services in Toronto"; "stainless steel, various steels, aluminum, and engineering plastics" | https://protoshopservice.github.io/Website/ |
 | S-MCM | McMaster-Carr: "Our standard delivery to Canada … includes customs clearance and covers surtaxes."; outside the United States the products are "purchased only for professional or commercial use" | https://www.mcmaster.com/info/delivery/ ; https://www.mcmaster.com/termsandconditions/ |
 
-Prices and stock in [05-parts.md](05-parts.md) are from the product pages of the vendors on 2026-12-25.
+Prices and stock in [05-parts.md](05-parts.md) are from the product pages of the vendors on 2026-12-25. The window of design C was read on 2026-12-26.
 
 ## Could not be read
 
@@ -95,6 +100,10 @@ Prices and stock in [05-parts.md](05-parts.md) are from the product pages of the
 | Original books: Lieberman and Lichtenberg; Raizer | Not read. The Paschen constants are quoted from a paper that cites them |
 | K&J Magnetics product pages for D62SH and D44SH | Only the list of high-temperature parts was read, not the prices |
 | Prices for argon | The gas vendors show prices only after a login |
+| Ideal Vacuum CAD file of the HALO window | Needs a login. Not downloaded. The dimensions come from the public drawing, and three of them are scaled from it |
+| ASTM C1048 (tempered glass) | Paid standard. The value of 69 MPa is from a search summary |
+| eFunda table with the full dimensions of AS568-264 | The page gave an error. The size comes from the index page |
+| Face-seal groove for a cross-section of 0.139 inch | Not read again. The groove of the lid seal in design C must be checked against the handbook |
 
 ## Where the sources disagree
 
