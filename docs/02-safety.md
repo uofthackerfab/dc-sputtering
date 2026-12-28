@@ -27,7 +27,7 @@ The measures have this order: first remove the hazard by design, then add a guar
 | 6 | Gas cylinder at high pressure | The cylinder falls, its valve breaks | — | Cylinder strap or stand [S-ARGON] | Cap on the valve during transport |
 | 7 | Pump | Oil mist in the air; hot surface; the pump starts again by itself; mass of 27 to 44 kg | Pump on the floor, not on the bench | Mist filter or hose on the exhaust | Do not touch the pump body; disconnect the mains plug before work on the pump; two persons lift the pump |
 | 8 | Magnets | Fingers between two magnets; effect on a heart implant | Small magnets (6 to 10 mm) in a closed carrier | — | A person with a heart implant must ask a doctor before work near the open cathode |
-| 9 | Heat | Burn on the cathode cover | 16 W into the metal behind the cathode: 7.4 K rise in a 20 minute run (design A), 1.8 K (design C). Three screws pull the rim of the cover on the plate, and this contact carries the heat. With a bad contact, the cover gets to about 57 °C in one run (section 9) | — | Measure the temperature of the cover in the first runs (section 8). Do not touch the cover before that |
+| 9 | Heat | Burn on the cathode cover | 16 W into the metal behind the cathode: 7.4 K rise in a 20 minute run (design A), 1.8 K (design C). Three screws pull the rim of the cover on the plate (design A) or on the floor of the body (design C), and this contact carries the heat. With a bad contact, the cover gets to about 57 °C in one run (section 9) | — | Measure the temperature of the cover in the first runs (section 8). Do not touch the cover before that |
 | 10 | Light from the plasma | Eye strain; ultraviolet light | Design A: small window. Design C: window of 88 mm; the light goes through the glass disc, the window glass and the polycarbonate plate. No source was read for the ultraviolet light that these let through (section 9) | Window glass and polycarbonate guard | Do not remove the guard |
 | 11 | X-rays | — | Not applicable below 5 kV (section 6) | — | Do not connect a supply that can give more than 1.25 kV |
 | 12 | Metal film and flakes | Dust in the lungs or eyes | Shields that come out for cleaning | — | Gloves, safety glasses and a dust mask for cleaning; wet wipe, no compressed air |
@@ -166,7 +166,7 @@ The design keeps the custom electrical part as small as possible: the supply, th
 4. Vacuum: the chamber gets to the base pressure of the pump, and the pressure rise with the pump valve closed is slow (leak test).
 5. Lid relief: with the chamber at atmospheric pressure, a small argon flow lifts the lid.
 6. First plasma: low current (5 mA), copper target, two persons, 10 minutes. Then examine the cathode cover temperature by hand: it must be near room temperature.
-7. First run at full current (30 mA, 20 minutes): measure the temperature of the cathode cover with a contact thermometer, not by hand. With a good contact between the cover and the plate, the rise is below 10 K. A rise of 30 K or more shows a bad contact between the rim of the cover and the plate ([numbers.md](numbers.md)): examine the rim and the plate for burrs, dirt or a coating.
+7. First run at full current (30 mA, 20 minutes): measure the temperature of the cathode cover with a contact thermometer, not by hand. With a good contact between the cover and the plate (design A) or the floor of the body (design C), the rise is below 10 K. A rise of 30 K or more shows a bad contact at the rim of the cover ([numbers.md](numbers.md), [numbers-c.md](numbers-c.md)): examine the rim and the face that it touches for burrs, dirt or a coating.
 
 ## 9. What stays as a risk
 
@@ -174,7 +174,7 @@ The design keeps the custom electrical part as small as possible: the supply, th
 - The values for the supply (output capacitance, behaviour in an arc) are from datasheets. They are not measured.
 - The distances in air are from the CAD model. No high-voltage test of the real parts is done yet.
 - The estimate for argon in the room assumes full mixing. Argon is heavier than air and can collect near the floor.
-- The heat goes from the cathode cover into the plate (design A) or into the floor of the body (design C) through the rim of the cover. Three screws pull the rim on the plate, and the rim is the only stop, so the contact is always closed. Its thermal resistance is not known. With no contact at all, the calculation gives about 57 °C on the cover after one run of 20 minutes at 30 mA, and a rise of about 70 K in continuous operation ([numbers.md](numbers.md)). Test 7 of section 8 measures the real value.
+- The heat goes from the cathode cover into the plate (design A) or into the floor of the body (design C) through the rim of the cover. Three screws pull the rim on this face, and the rim is the only stop, so the contact is always closed. Its thermal resistance is not known. With no contact at all, the calculation gives about 57 °C on the cover after one run of 20 minutes at 30 mA, and a rise of 71 K (design A) or 70 K (design C) in continuous operation ([numbers.md](numbers.md), [numbers-c.md](numbers-c.md)). Test 7 of section 8 measures the real value.
 - No source was read for the ultraviolet light that the window glass and the polycarbonate guard let through. Design C has a window of 88 mm, so this matters more than in design A. The safety office must examine it.
 
 ## 10. Design C: what is different
@@ -206,7 +206,7 @@ A vent with room air through a small valve on a free KF16 port removes the gas c
 
 At the pressure that lifts the lid (0.46 kPa), the force on the glass to the outside is 2.8 N. The rule of the maker has no lower limit, so the maker must confirm in writing that this is acceptable. The window is not ordered before this answer ([08-requests.md](08-requests.md)).
 
-**Earth of design C.** The body is the earth point. An M6 stud at its rear left carries the green-yellow wire to the supply. The shield, the window flange, the claw clamps and the port parts touch the body through metal joints. The lid has a braid to a second M6 stud. The base ring can be printed plastic: it is not a part of the earthed enclosure. The cathode cover inside it is the enclosure, as in design A.
+**Earth of design C.** The body is the earth point. An M6 stud at its rear left carries the green-yellow wire to the supply. The shield, the window flange, the claw clamps and the port parts touch the body through metal joints. The lid has a braid to a second M6 stud. The cathode cover is earthed through its three screws and through its rim, which the screws pull on the floor of the body. The base ring can be printed plastic: it is not a part of the earthed enclosure. The cathode cover inside it is the enclosure, as in design A.
 
 **Mass.** The assembled chamber weighs about 13 kg without the pump line parts. It is lifted with two hands on the body.
 

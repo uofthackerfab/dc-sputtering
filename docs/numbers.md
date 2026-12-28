@@ -61,6 +61,7 @@ This file is made by `uv run python -m calc.physics`. Do not edit it by hand.
 | Force on the insulator seal, 56 mm | 252 N | 26 kgf |
 | Force on the cathode body seal, 45 mm | 162 N | 17 kgf |
 | Pressure above the atmosphere that lifts the lid (0.59 kg with knob, rods, chip holder and frame; no clamps) | 0.61 kPa | the lid is the pressure relief; the knob is 0.10 kg [E] |
+| Mass of the cathode body with rod, magnets, clamp ring and a copper target | 0.43 kg | this goes out through the floor at a target change of design A; magnets 7500 kg/m³ [E] |
 | **Plates (aluminium 6061-T6, yield 276 MPa [S-AL])** |  |  |
 | Lid, 12 mm, 9 mm at the recess, seal radius 55 mm: sag, stress | 12 µm, 5 MPa | safety factor 58 |
 | Base plate of design A, 13 mm at the recess: sag, stress | 4 µm, 2 MPa | safety factor 122 |

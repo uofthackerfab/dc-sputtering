@@ -132,15 +132,15 @@ def pad():
 
 def earth_screws():
     """The earthed screws near the collar, for the check of the gaps: the shanks of the three cover screws
-    between the cover floor and the plate, and the three insulator screws with their heads. The parts in
-    the threads of the plate are not in this model."""
+    between the cover floor and the plate, and the three insulator screws with their heads at the largest
+    size of the standard. The parts in the threads of the plate are not in this model."""
     out = None
     for x, y in circle_points(P.INS_PCD, 3, COVER_ANGLE):
         s = cyl("z", 4.0, Z_FLOOR - P.COVER_FLOOR, Z_PLATE, x, y)
         out = s if out is None else out + s
     z_head = Z_INS + P.INS_HEAD_POCKET
     for x, y in circle_points(P.INS_PCD, 3, SCREW_ANGLE):
-        out += cyl("z", P.M4_HEAD_D, z_head - P.M4_HEAD_H, z_head, x, y) + cyl("z", 4.0, z_head, Z_PLATE, x, y)
+        out += cyl("z", P.M4_CAP_HEAD[0], z_head - P.M4_CAP_HEAD[1], z_head, x, y) + cyl("z", 4.0, z_head, Z_PLATE, x, y)
     return out
 
 

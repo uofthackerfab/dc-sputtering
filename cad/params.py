@@ -72,7 +72,7 @@ INS_T = 12.0                # [D]
 INS_NECK_D = 48.0           # [D] the part inside the plate hole
 INS_NECK_DROP = 2.0         # [D] the neck ends this far below the vacuum face
 INS_PCD = 96.0              # [D] three M4 screws and three M4 cover screws into the plate
-INS_HEAD_POCKET = 4.0       # [D] the heads of the three insulator screws are below the surface
+INS_HEAD_POCKET = 4.0       # [D] pocket for the heads of the three insulator screws: a head (4.00 mm at most) does not stand out
 PLATE_HOLE = 48.4           # [D]
 PLATE_ORING = (53.64, 2.62) # [V] AS568-138
 BLIND_M4_PEEK = 7.5         # depth of the M4 holes in the insulator
@@ -108,7 +108,9 @@ CONTACT_FREE = 6.0          # [E] tip of the spring contact, not compressed, abo
 
 # --- Screws ---
 M3_CLEAR, M3_TAP = 3.4, 2.5
-M4_CLEAR, M4_TAP, M4_HEAD_D, M4_HEAD_H = 4.5, 3.3, 7.6, 4.4
+M4_CLEAR, M4_TAP = 4.5, 3.3
+M4_HEAD_D, M4_HEAD_H = 7.6, 4.4         # [D] space for the head of an M4 socket head cap screw, with clearance
+M4_CAP_HEAD = (7.22, 4.00)              # [V] that head: largest diameter (grooved head) and height, ISO 4762 [S-SCREW]
 M5_CLEAR, M5_TAP = 5.5, 4.2
 M8_TAP = 6.8
 

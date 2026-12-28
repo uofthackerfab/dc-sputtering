@@ -50,7 +50,7 @@ Then:
 | 2 | Real deposition rate | Half of the upper limit: 6 nm/min for aluminium at 30 mA and 60 mm |
 | 3 | Real field of the magnets | 480 to 555 G in the model. Measure with a gaussmeter before the first run |
 | 4 | Pressure for a stable plasma | 5 to 30 mTorr. A weak magnetron can need more |
-| 5 | Temperature of the cathode and of the chip | Cathode cover: 15 K rise in continuous operation (design A), 13 K (design C); magnets at about 55 °C. The thermal resistance of the contact between the cover and the plate is not in these numbers. Chip: not calculated |
+| 5 | Temperature of the cathode and of the chip | Cathode cover: 15 K rise in continuous operation (design A), 13 K (design C); magnets at 55 °C (design A) or 53 °C (design C). The thermal resistance of the contact between the cover and the plate is not in these numbers. Chip: not calculated |
 | 6 | Quality of aluminium films with a rotary pump only | Expected to be bad ([01-physics.md](01-physics.md), section 8) |
 
 ## 5. Design C

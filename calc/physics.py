@@ -28,6 +28,7 @@ G = 9.81                    # m/s2
 
 # --- Materials ---
 RHO_AL, RHO_STEEL = 2700.0, 7850.0      # kg/m3
+RHO_MAGNET = 7500.0         # kg/m3, sintered neodymium magnet [E]
 K_AL = 167.0                # W/m K, aluminium 6061-T6 [S-AL]
 C_AL = 900.0                # J/kg K, aluminium
 YIELD_AL = 276e6            # Pa, aluminium 6061-T6 [S-AL]
@@ -302,7 +303,12 @@ def report():
         add(f"Force on the {name} {d:.0f} mm", f"{force:.0f} N", f"{force/G:.0f} kgf")
     lid_kg, lift = lid_a()
     add(f"Pressure above the atmosphere that lifts the lid ({lid_kg:.2f} kg with knob, rods, chip holder and frame; no clamps)",
-        f"{lift/1000:.2f} kPa", "the lid is the pressure relief; the knob is 0.10 kg [E]")
+        f"{lift/1000:.2f} kPa", f"the lid is the pressure relief; the knob is {P.KNOB_KG:.2f} kg [E]")
+
+    out_kg = (sum(kg(part) for part in (C.body(), C.rod(), C.carrier(), C.clamp_ring())) + kg(C.yoke(), RHO_STEEL)
+              + kg(C.magnets(), RHO_MAGNET) + kg(C.target(), 1000 * TARGETS["copper"][1]))
+    add("Mass of the cathode body with rod, magnets, clamp ring and a copper target", f"{out_kg:.2f} kg",
+        "this goes out through the floor at a target change of design A; magnets 7500 kg/m³ [E]")
 
     add("**Plates (aluminium 6061-T6, yield 276 MPa [S-AL])**", "", "")
     seal_r = P.ISO100_SEAL_D / 2000

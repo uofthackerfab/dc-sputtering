@@ -59,13 +59,19 @@ def summary(z, mirror, angle=0.0):
 def main():
     print(f"Magnets: centre {CENTRE_D} x {CENTRE_H} mm, {OUTER_N} x {OUTER_D} x {OUTER_H} mm on a {2*OUTER_R} mm circle, Br {BR:.0f} mT")
     print(f"{'surface':28s} {'yoke':8s} {'radius through a magnet':>24s} {'radius between two magnets':>28s}")
+    new = []                                        # ring radii on a new target
     for name, z in (("new target (3.2 mm thick)", GAP + WALL + TARGET_T), ("target worn to 1 mm", GAP + WALL + 1.0)):
         for mirror in (False, True):
             cells = []
             for angle in (0.0, np.pi / OUTER_N):
                 radius, b_ring = summary(z, mirror, angle)
                 cells.append("none" if radius is None else f"{radius:.1f} mm, {b_ring:.0f} G")
+                if z == GAP + WALL + TARGET_T and radius is not None:
+                    new.append(radius)
             print(f"{name:28s} {'perfect' if mirror else 'none':8s} {cells[0]:>24s} {cells[1]:>28s}")
+    # calc/physics.py and calc/design_c.py use P.TRACK_R as the radius of the erosion ring. Stop if it is not a result of this file.
+    assert min(new) - 0.05 <= P.TRACK_R <= max(new) + 0.05, f"TRACK_R = {P.TRACK_R} mm is not in {min(new):.1f} to {max(new):.1f} mm"
+    print(f"Erosion ring on a new target: {min(new):.1f} to {max(new):.1f} mm. cad/params.py uses TRACK_R = {P.TRACK_R} mm.")
     print("A magnetron usually has 200 to 500 G (20 to 50 mT) parallel to the target [S-MAGNETRON].")
 
 

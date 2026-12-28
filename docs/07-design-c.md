@@ -219,7 +219,7 @@ Result:
 | # | Item | Effect |
 |---|---|---|
 | 1 | Price and delivery time of the body | Decides if design C is cheaper than design A |
-| 2 | Leak rate of the body and of its four seal faces | A rate-of-rise test after the build gives it. JLCCNC writes that its finish "can reach Ra 0.8" [S-JLC]; the seals need Ra 0.4 µm |
+| 2 | Leak rate of the body and of its four seal faces (the fifth seal face is on the lid) | A rate-of-rise test after the build gives it. JLCCNC writes that its finish "can reach Ra 0.8" [S-JLC]; the seals need Ra 0.4 µm |
 | 3 | Answer of the window maker about 0.46 kPa above the atmosphere | Without it, the window is not ordered |
 | 4 | Dimensions of the bought window and of the centering ring that are estimates in the model | Recess depth, clamp position ([06-open-items.md](06-open-items.md)) |
 | 5 | Does the plasma start with the chimney? | Not tested. If not, the chimney is made shorter on a lathe; the disc then gets more metal |

@@ -61,7 +61,7 @@ The body, the target and the clamp ring have the same diameter (40 mm). They go 
 
 1. Vent the chamber. Take the key out. Remove the SHV cable from the supply.
 2. Remove the three cover screws (M4 × 35) and the cover. A 3 mm hex key has free access from below.
-3. Remove the six collar screws (M4 × 10). Hold the body; it weighs 0.45 kg.
+3. Remove the six collar screws (M4 × 10). Hold the body; with the rod, the magnets, the clamp ring and a copper target it weighs 0.43 kg ([numbers.md](numbers.md)).
 4. Pull the body down and out.
 5. On the bench: unscrew the clamp ring with a face pin spanner, change the target, tighten the clamp ring.
 6. Examine the O-ring on the collar. Put the body back in the opposite sequence.
